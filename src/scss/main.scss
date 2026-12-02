@@ -354,11 +354,31 @@ $drawer-speed: 0.45s;
   }
 
   // CTA na dole panelu – w zasięgu kciuka
+  // Miejsce na logo na górze panelu
+  .mobile-nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  // Linki na środku wolnej przestrzeni między logo a przyciskiem
+  .mobile-nav__list {
+    margin-block: auto;
+    padding-block: 1.5rem;
+  }
+
+  // CTA nad dolną krawędzią, w zasięgu kciuka
   .mobile-nav__cta {
-    margin-top: auto;
+    margin-bottom: 1.75rem;
   }
 
   // Linki wjeżdżają po kolei, chwilę po panelu
+  .mobile-nav__brand,
   .mobile-nav__list li,
   .mobile-nav__cta {
     opacity: 0;
@@ -367,6 +387,7 @@ $drawer-speed: 0.45s;
   }
 
   .mobile-nav.is-open {
+    .mobile-nav__brand,
     .mobile-nav__list li,
     .mobile-nav__cta {
       opacity: 1;
@@ -442,6 +463,7 @@ $drawer-speed: 0.45s;
   .mobile-nav.is-open,
   .nav-overlay,
   .nav-overlay.is-open,
+  .mobile-nav__brand,
   .mobile-nav__list li,
   .mobile-nav__cta,
   .burger span,

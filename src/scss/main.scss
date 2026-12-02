@@ -1,0 +1,680 @@
+// ---------- Tokeny kolorów ----------
+@mixin light {
+  --bg: #f7f8f6;
+  --alt: #eef1ec;
+  --card: #fff;
+  --ink: #16221b;
+  --mute: #586358;
+  --line: #dde3da;
+  --brand: #14532d;
+  --brand-ink: #fff;
+  --danger: #b42318;
+  --soft: #e3efe6;
+}
+
+@mixin dark {
+  --bg: #0f1511;
+  --alt: #141b16;
+  --card: #19221c;
+  --ink: #e8efe9;
+  --mute: #9aa89d;
+  --line: #27322b;
+  --brand: #19ab4f;
+  --brand-ink: #052e16;
+  --danger: #f97066; // jaśniejsza czerwień, czytelna na ciemnym tle
+  --soft: #1c2c21;
+}
+
+:root {
+  @include light;
+   --shift-x: clamp(60px, 20vw, 400px); // 375px → 75px, 1440px → 288px, max 400px
+  --shift-y: 200px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark;
+}
+
+// ---------- Baza ----------
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+// ---------- Przyciski CTA ----------
+// .btn-cta   – główny, zielony przycisk (Rozpocznij projekt, Wyślij zapytanie…)
+// .btn-ghost – drugorzędny przycisk z obramowaniem (Zobacz, jak pracuję…)
+// Kolor poświaty można nadpisać zmienną --cta-glow (np. w hero).
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+.btn-cta {
+  position: relative;
+  isolation: isolate; // błysk (::after) rysuje się nad tłem, ale pod tekstem
+  overflow: hidden;
+  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--cta-glow, var(--brand)) 45%, transparent);
+  transition: transform 0.3s $ease-out, box-shadow 0.3s ease, filter 0.3s ease;
+
+  // Błysk przesuwający się po przycisku
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  i,
+  svg {
+    transition: transform 0.3s $ease-out;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.1s;
+  }
+
+  &:disabled::after {
+    display: none;
+  }
+}
+
+// Stan "wyróżniony": ten sam efekt dla myszy (hover) i klawiatury (focus)
+@mixin cta-lifted {
+  transform: translateY(-2px);
+  filter: brightness(1.1) saturate(1.1);
+  box-shadow:
+    0 12px 28px -10px color-mix(in srgb, var(--cta-glow, var(--brand)) 80%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--cta-glow, var(--brand)) 22%, transparent);
+
+  &::after {
+    transform: translateX(120%);
+    transition: transform 0.7s ease;
+  }
+
+  i,
+  svg {
+    transform: translateX(3px);
+  }
+
+  .fa-rocket {
+    transform: translate(3px, -3px) rotate(-8deg);
+  }
+
+  .fa-paper-plane {
+    transform: translate(4px, -2px);
+  }
+
+  .fa-arrow-down {
+    transform: translateY(3px);
+  }
+}
+
+// Hover tylko na urządzeniach z myszą – na telefonie nie "przykleja się" po dotknięciu
+@media (hover: hover) {
+  .btn-cta:hover:not(:disabled) {
+    @include cta-lifted;
+  }
+}
+
+.btn-cta:focus-visible {
+  @include cta-lifted;
+}
+
+// Przycisk w nagłówku co kilka sekund sam "błyska", żeby przyciągnąć wzrok
+@keyframes cta-shine {
+  0%,
+  82% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.btn-cta--attention::after {
+  animation: cta-shine 6s ease-in-out 2s infinite;
+}
+
+.btn-cta--attention:hover::after,
+.btn-cta--attention:focus-visible::after {
+  animation: none;
+}
+
+// ---------- Przyciski drugorzędne ----------
+.btn-ghost {
+  transition: transform 0.3s $ease-out, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+
+  i,
+  svg {
+    transition: transform 0.3s $ease-out;
+  }
+
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+  }
+}
+
+@mixin ghost-lifted {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  color: var(--brand);
+  background-color: color-mix(in srgb, var(--brand) 8%, transparent);
+
+  i,
+  svg {
+    transform: translateX(4px);
+  }
+}
+
+// Wersja na ciemne tło (hero ze zdjęciem/wideo)
+@mixin ghost-light-lifted {
+  border-color: rgb(255 255 255 / 0.7);
+  color: #fff;
+  background-color: rgb(255 255 255 / 0.14);
+}
+
+@media (hover: hover) {
+  .btn-ghost:hover {
+    @include ghost-lifted;
+  }
+  .btn-ghost--light:hover {
+    @include ghost-light-lifted;
+  }
+}
+
+.btn-ghost:focus-visible {
+  @include ghost-lifted;
+}
+
+.btn-ghost--light:focus-visible {
+  @include ghost-light-lifted;
+}
+
+// Ograniczony ruch: zostaje zmiana koloru i poświata, bez przesunięć i błysków
+@media (prefers-reduced-motion: reduce) {
+  .btn-cta,
+  .btn-ghost,
+  .btn-cta i,
+  .btn-cta svg,
+  .btn-ghost i,
+  .btn-ghost svg {
+    transform: none !important;
+  }
+
+  .btn-cta::after {
+    display: none;
+  }
+}
+
+// ---------- Nadtytuł sekcji (eyebrow) ----------
+// Krótka etykieta nad <h2>, np. "O mnie", "Usługi". Celowo <p>, nie nagłówek –
+// treść i słowa kluczowe niesie <h2> pod spodem.
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--brand);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+
+  // Krótka kreska przed tekstem
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  &.text-center {
+    justify-content: center;
+  }
+
+  @media (min-width: 640px) {
+    font-size: 1.05rem;
+  }
+}
+
+// ---------- Menu mobilne: panel wysuwany z prawej ----------
+$header-h: calc(4rem + 1px); // h-16 + dolna ramka nagłówka
+$drawer-speed: 0.45s;
+
+.mobile-nav,
+.nav-overlay {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  // Przyciemnienie strony pod panelem (klik zamyka menu)
+  .nav-overlay {
+    display: block;
+    position: fixed;
+    inset: $header-h 0 0 0;
+    z-index: 1;
+    background: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity $drawer-speed ease, visibility 0s linear $drawer-speed;
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity $drawer-speed ease, visibility 0s;
+    }
+  }
+
+  .mobile-nav {
+    position: fixed;
+    top: $header-h;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: min(80%, 22rem);
+    padding: 1rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain; // przewijanie menu nie przewija strony pod spodem
+    background: var(--bg);
+    border-left: 1px solid var(--line);
+    box-shadow: -24px 0 48px -24px rgb(0 0 0 / 0.45);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform $drawer-speed $ease-out, visibility 0s linear $drawer-speed;
+
+    &.is-open {
+      transform: none;
+      visibility: visible;
+      transition: transform $drawer-speed $ease-out, visibility 0s;
+    }
+  }
+
+  .mobile-nav__list li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 3.5rem; // wygodny cel dotyku
+    padding: 0 0.5rem;
+    border-radius: 0.5rem;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    i {
+      color: var(--mute);
+      transition: color 0.2s ease;
+    }
+
+    &:active,
+    &:hover {
+      background: var(--soft);
+    }
+
+    &[aria-current="page"] {
+      color: var(--brand);
+      font-weight: 700;
+
+      i {
+        color: var(--brand);
+      }
+    }
+  }
+
+  // CTA na dole panelu – w zasięgu kciuka
+  .mobile-nav__cta {
+    margin-top: auto;
+  }
+
+  // Linki wjeżdżają po kolei, chwilę po panelu
+  .mobile-nav__list li,
+  .mobile-nav__cta {
+    opacity: 0;
+    transform: translateX(1.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobile-nav.is-open {
+    .mobile-nav__list li,
+    .mobile-nav__cta {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.4s ease, transform 0.5s $ease-out;
+    }
+
+    @for $i from 1 through 6 {
+      .mobile-nav__list li:nth-child(#{$i}) {
+        transition-delay: 0.1s + $i * 0.05s;
+      }
+    }
+
+    .mobile-nav__cta {
+      transition-delay: 0.45s;
+    }
+  }
+
+  // Strona pod otwartym menu się nie przewija
+  html.nav-open {
+    overflow: hidden;
+  }
+}
+
+// ---------- Przycisk menu: burger -> X ----------
+.burger {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 14px;
+
+  span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    // Zamykanie: najpierw prostowanie kresek, potem rozsunięcie
+    transition:
+      top 0.2s ease 0.2s,
+      transform 0.2s ease,
+      opacity 0.15s ease 0.15s;
+
+    &:nth-child(1) { top: 0; }
+    &:nth-child(2) { top: 6px; }
+    &:nth-child(3) { top: 12px; }
+  }
+}
+
+.burger-btn[aria-expanded="true"] .burger span {
+  // Otwieranie: najpierw zsunięcie kresek do środka, potem obrót w X
+  transition:
+    top 0.2s ease,
+    transform 0.2s ease 0.2s,
+    opacity 0.1s ease 0.1s;
+
+  &:nth-child(1) {
+    top: 6px;
+    transform: rotate(45deg);
+  }
+  &:nth-child(2) {
+    opacity: 0;
+  }
+  &:nth-child(3) {
+    top: 6px;
+    transform: rotate(-45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav,
+  .mobile-nav.is-open,
+  .nav-overlay,
+  .nav-overlay.is-open,
+  .mobile-nav__list li,
+  .mobile-nav__cta,
+  .burger span,
+  .burger-btn[aria-expanded="true"] .burger span {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+// ---------- Formularz: pole z błędem ----------
+[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+// ---------- Pasek postępu (karta audytu) ----------
+.bar {
+  height: 6px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--brand);
+  }
+}
+
+// ---------- FAQ (akordeon) ----------
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+
+  &[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+
+  > div {
+    overflow: hidden;
+  }
+}
+
+.faq-icon {
+  transition: transform 0.25s;
+}
+
+[aria-expanded="true"] .faq-icon {
+  transform: rotate(180deg);
+}
+
+// ---------- Animacje ----------
+
+// Header wjeżdża z lewej przy wczytaniu strony
+@keyframes header-in {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.header-in {
+  animation: header-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+// Sekcje: stan początkowy (tylko gdy działa JS, więc bez JS treść i tak jest widoczna)
+.js [data-anim] {
+  opacity: 0;
+  transition: opacity 1.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-anim="left"]   { transform: translateX(calc(var(--shift-x) * -1)); }
+  &[data-anim="right"]  { transform: translateX(var(--shift-x)); }
+  &[data-anim="bottom"] { transform: translateY(var(--shift-y)); }
+  &[data-anim="top"]    { transform: translateY(calc(var(--shift-y) * -1)); }
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Ucinamy ewentualny poziomy pasek przewijania podczas wjazdu z prawej
+main {
+  overflow-x: clip;
+}
+
+
+
+
+
+
+
+
+
+// ---------- Hero z wideo ----------
+.hero-video {
+  opacity: 0;
+  transition: opacity 1s ease;
+
+  &.is-ready {
+    opacity: 1;
+  }
+}
+
+// Migający kursor w linii "terminala"
+.caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+
+
+// ---------- Przycisk "do góry" (tylko telefony) ----------
+.scroll-top {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .scroll-top {
+    position: fixed;
+    bottom: 3.25rem;
+    right: .6rem; // wyrównany z przyciskiem menu (px-5)
+    z-index: 30; // pod headerem (z-40), więc otwarte menu go zakrywa
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid var(--line);
+    border-radius: 30%;
+    background: var(--brand);
+    color: var(--brand-ink);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    -webkit-tap-highlight-color: transparent;
+
+    &.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    &:active {
+      transform: scale(0.94);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top {
+    transition: none;
+  }
+}
+
+// ---------- Wybór technologii (podstrona Technologie) ----------
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stack-panel:not([hidden]) {
+  animation: panel-in 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-panel:not([hidden]) {
+    animation: none;
+  }
+}
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
+
+
+
+// Osoby z włączoną opcją "ogranicz ruch" nie dostają animacji
+@media (prefers-reduced-motion: reduce) {
+  .header-in {
+    animation: none;
+  }
+  .js [data-anim] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .faq-panel,
+  .faq-icon {
+    transition: none;
+  }
+}
+
+
+
+
+// Karty usług: na telefonach (1 kolumna) wszystkie wjeżdżają od dołu
+@media (max-width: 639px) {
+  .js article[data-anim="left"]:not(.is-visible),
+  .js article[data-anim="right"]:not(.is-visible) {
+    transform: translateY(var(--shift-y));
+  }
+}

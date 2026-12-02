@@ -1,0 +1,16 @@
+# Zależności
+node_modules/
+
+# Pliki generowane przy budowaniu (Netlify buduje je sam: npm run build)
+dist/
+public/
+
+# Lokalne ustawienia narzędzi
+.netlify/
+.claude/
+.vscode/
+
+# System
+.DS_Store
+Thumbs.db
+desktop.ini

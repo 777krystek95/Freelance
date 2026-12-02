@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Technologie i narzędzia – Krystian Łyżwiński</title>
+  <meta name="description" content="HTML5, CSS3, SCSS, Tailwind CSS, JavaScript, TypeScript i Angular. Zobacz, jak dobieram technologie do rodzaju projektu i jakie standardy jakości stosuję.">
+  <link rel="canonical" href="https://prismatic-hamster-c89df1.netlify.app/technologie.html">
+  <meta name="theme-color" content="#14532d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Technologie i narzędzia – Krystian Łyżwiński">
+  <meta property="og:description" content="Jak dobieram technologie do projektu strony internetowej i jakie standardy jakości stosuję.">
+  <meta property="og:url" content="https://prismatic-hamster-c89df1.netlify.app/technologie.html">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://prismatic-hamster-c89df1.netlify.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Technologie", "item": "https://prismatic-hamster-c89df1.netlify.app/technologie.html" }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="stylesheet" href="dist/output.css">
+  <link rel="stylesheet" href="dist/main.css">
+  <script src="https://kit.fontawesome.com/23696a2a66.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="font-sans">
+
+<header class="header-in sticky top-0 z-40 border-b border-line bg-bg">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="index.html" class="flex items-center gap-2.5 font-semibold">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand font-bold text-brandInk">KŁ</span>
+      Krystian Łyżwiński
+    </a>
+
+    <nav class="hidden items-center gap-7 text-sm text-mute md:flex" aria-label="Główna nawigacja">
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#o-mnie"><i class="fa-solid fa-user text-xs" aria-hidden="true"></i>O mnie</a>
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#uslugi"><i class="fa-solid fa-briefcase text-xs" aria-hidden="true"></i>Usługi</a>
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="technologie.html" aria-current="page"><i class="fa-solid fa-code text-xs" aria-hidden="true"></i>Technologie</a>
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="wspolpraca.html"><i class="fa-solid fa-handshake text-xs" aria-hidden="true"></i>Współpraca</a>
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#kontakt"><i class="fa-solid fa-envelope text-xs" aria-hidden="true"></i>Kontakt</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="index.html#kontakt" class="btn-cta btn-cta--attention hidden rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brandInk items-center gap-2 sm:inline-flex">
+        Rozpocznij projekt <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+      </a>
+
+      <button id="menuBtn" class="burger-btn grid h-10 w-10 place-items-center rounded-lg border border-line md:hidden" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileNav">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="navOverlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Menu mobilne" inert>
+    <ul class="mobile-nav__list">
+      <li><a class="mobile-nav__link" href="index.html#o-mnie"><i class="fa-solid fa-user fa-fw" aria-hidden="true"></i>O mnie</a></li>
+      <li><a class="mobile-nav__link" href="index.html#uslugi"><i class="fa-solid fa-briefcase fa-fw" aria-hidden="true"></i>Usługi</a></li>
+      <li><a class="mobile-nav__link" href="technologie.html" aria-current="page"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i>Technologie</a></li>
+      <li><a class="mobile-nav__link" href="wspolpraca.html"><i class="fa-solid fa-handshake fa-fw" aria-hidden="true"></i>Współpraca</a></li>
+      <li><a class="mobile-nav__link" href="index.html#kontakt"><i class="fa-solid fa-envelope fa-fw" aria-hidden="true"></i>Kontakt</a></li>
+    </ul>
+
+    <a href="index.html#kontakt" class="btn-cta mobile-nav__cta inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-brandInk">
+      Rozpocznij projekt <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- NAGŁÓWEK PODSTRONY -->
+<section class="border-b border-line bg-alt">
+  <div class="mx-auto max-w-6xl px-5 py-14 md:py-20">
+    <nav aria-label="Okruszki">
+      <ol class="flex items-center gap-2 text-sm text-mute">
+        <li><a href="index.html" class="hover:text-ink">Strona główna</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink">Technologie</li>
+      </ol>
+    </nav>
+
+    <p class="eyebrow mt-8">Technologie</p>
+    <h1 class="mt-2 max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+      Technologie dobrane do celu Twojej strony, a nie do mody.
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-mute">
+      Zaczynam od pytania, co strona ma dla Ciebie robić. Dopiero potem wybieram narzędzia. Poniżej zobaczysz, z czego korzystam, jak dobieram rozwiązania i co oznacza to dla Twojej firmy.
+    </p>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div data-anim="bottom" class="mx-auto max-w-6xl px-5 py-20">
+    <p class="eyebrow">Mój stack</p>
+    <h2 class="mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
+      Sprawdzone standardy frontendu, zbudowane, by przetrwać.
+    </h2>
+    <p class="mt-4 max-w-2xl text-mute">
+      Opieram się na dojrzałych, szeroko wspieranych technologiach webowych, nigdy na kruchych wtyczkach. Przy każdej z nich napisałem, co daje Twojej firmie.
+    </p>
+
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="rounded-xl border border-line bg-card p-5">
+        <p class="text-xs text-mute">Znaczniki</p>
+        <h3 class="mt-1 font-bold">HTML5</h3>
+        <p class="mt-1 text-xs text-mute">Semantyczny i gotowy pod SEO</p>
+        <p class="mt-3 text-sm leading-relaxed">Wyszukiwarki i czytniki ekranu rozumieją strukturę Twojej strony.</p>
+      </li>
+
+      <li class="rounded-xl border border-line bg-card p-5">
+        <p class="text-xs text-mute">Układ</p>
+        <h3 class="mt-1 font-bold">CSS3</h3>
+        <p class="mt-1 text-xs text-mute">Grid i płynna typografia</p>
+        <p class="mt-3 text-sm leading-relaxed">Strona dopasowuje się do telefonu, tabletu i dużego monitora.</p>
+      </li>
+
+      <li class="rounded-xl border border-line bg-card p-5">
+        <p class="text-xs text-mute">Interakcje</p>
+        <h3 class="mt-1 font-bold">JavaScript</h3>
+        <p class="mt-1 text-xs text-mute">Lekka logika ES6+</p>
+        <p class="mt-3 text-sm leading-relaxed">Menu, formularze i animacje bez ciężkich bibliotek, które spowalniają stronę.</p>
+      </li>
+
+      <li class="rounded-xl border border-line bg-card p-5">
+        <p class="text-xs text-mute">Architektura</p>
+        <h3 class="mt-1 font-bold">SCSS</h3>
+        <p class="mt-1 text-xs text-mute">Modularne tokeny projektowe</p>
+        <p class="mt-3 text-sm leading-relaxed">Kolory i odstępy zapisane w jednym miejscu, więc zmiany wprowadza się szybko.</p>
+      </li>
+
+      <li class="rounded-xl border border-line bg-card p-5">
+        <p class="text-xs text-mute">Stylowanie</p>
+        <h3 class="mt-1 font-bold">Tailwind CSS</h3>
+        <p class="mt-1 text-xs text-mute">Spójne systemy UI</p>
+        <p class="mt-3 text-sm leading-relaxed">Jednolity wygląd całej witryny i do kodu trafiają tylko style, które są używane.</p>
+      </li>
+
+      <li class="rounded-xl border border-line bg-card p-5">
+        <p class="text-xs text-mute">Niezawodność</p>
+        <h3 class="mt-1 font-bold">TypeScript</h3>
+        <p class="mt-1 text-xs text-mute">Bezpieczny typowo kod</p>
+        <p class="mt-3 text-sm leading-relaxed">Mniej błędów w większych projektach i łatwiejszy rozwój w przyszłości.</p>
+      </li>
+
+      <li class="rounded-xl border border-line bg-card p-5 sm:col-span-2">
+        <p class="text-xs text-mute">Framework</p>
+        <h3 class="mt-1 font-bold">Angular</h3>
+        <p class="mt-1 text-xs text-mute">Skalowalne aplikacje webowe</p>
+        <p class="mt-3 text-sm leading-relaxed">Gdy strona ma być czymś więcej niż wizytówką: panel klienta, kalkulator, system rezerwacji albo rozbudowany formularz.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- DOBÓR TECHNOLOGII -->
+<section id="dobor" class="bg-alt">
+  <div data-anim="right" class="mx-auto max-w-6xl px-5 py-20">
+    <p class="eyebrow">Dobór technologii</p>
+    <h2 class="mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
+      Dobierz technologię do swojego projektu.
+    </h2>
+    <p class="mt-4 max-w-2xl text-mute">
+      Różne projekty wymagają różnych narzędzi. Wybierz rodzaj strony, a zobaczysz, jak do niego podchodzę.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Rodzaj projektu">
+      <button type="button" role="tab" id="tab-firmowa" data-stack-tab aria-selected="true" aria-controls="panel-firmowa" class="rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold aria-selected:border-brand aria-selected:bg-brand aria-selected:text-brandInk">Strona firmowa</button>
+      <button type="button" role="tab" id="tab-landing" data-stack-tab aria-selected="false" tabindex="-1" aria-controls="panel-landing" class="rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold aria-selected:border-brand aria-selected:bg-brand aria-selected:text-brandInk">Landing page</button>
+      <button type="button" role="tab" id="tab-aplikacja" data-stack-tab aria-selected="false" tabindex="-1" aria-controls="panel-aplikacja" class="rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold aria-selected:border-brand aria-selected:bg-brand aria-selected:text-brandInk">Aplikacja webowa</button>
+    </div>
+
+    <div id="panel-firmowa" role="tabpanel" aria-labelledby="tab-firmowa" class="stack-panel mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+      <p class="font-mono text-sm text-brand">HTML5 · Tailwind CSS · SCSS · JavaScript</p>
+      <dl class="mt-5 grid gap-6 sm:grid-cols-3">
+        <div>
+          <dt class="text-sm font-semibold">Dlaczego tak</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Statyczna strona ładuje się szybko, łatwo ją utrzymać i nie wymaga drogiego hostingu.</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold">Dobre, gdy</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Prezentujesz ofertę, budujesz wiarygodność i chcesz zbierać zapytania od klientów.</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold">Na co zwracam uwagę</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Struktura treści pod SEO, czytelna nawigacja i wygodny formularz kontaktowy.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div id="panel-landing" role="tabpanel" aria-labelledby="tab-landing" class="stack-panel mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8" hidden>
+      <p class="font-mono text-sm text-brand">HTML5 · Tailwind CSS · JavaScript</p>
+      <dl class="mt-5 grid gap-6 sm:grid-cols-3">
+        <div>
+          <dt class="text-sm font-semibold">Dlaczego tak</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Minimum kodu oznacza maksimum szybkości. Przy kampaniach reklamowych każda sekunda ładowania ma znaczenie.</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold">Dobre, gdy</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Promujesz jedną usługę, produkt lub kampanię i chcesz, by odwiedzający wykonał jedno działanie.</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold">Na co zwracam uwagę</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Czytelny przekaz, jedna wyraźna ścieżka do kontaktu i prosty formularz bez zbędnych pól.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div id="panel-aplikacja" role="tabpanel" aria-labelledby="tab-aplikacja" class="stack-panel mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8" hidden>
+      <p class="font-mono text-sm text-brand">Angular · TypeScript · Tailwind CSS</p>
+      <dl class="mt-5 grid gap-6 sm:grid-cols-3">
+        <div>
+          <dt class="text-sm font-semibold">Dlaczego tak</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Angular porządkuje rozbudowaną logikę, a TypeScript wyłapuje błędy, zanim zobaczy je użytkownik.</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold">Dobre, gdy</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Potrzebujesz panelu klienta, kalkulatora, systemu rezerwacji lub innego narzędzia online.</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold">Na co zwracam uwagę</dt>
+          <dd class="mt-1 text-sm leading-relaxed text-mute">Modułowa budowa, żeby aplikację dało się rozwijać o nowe funkcje bez przepisywania całości.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="mt-6 text-sm text-mute">
+      Nie wiesz, który wariant pasuje do Twojej firmy? <a href="index.html#kontakt" class="font-semibold text-brand underline-offset-2 hover:underline">Napisz do mnie</a>, a doradzę.
+    </p>
+  </div>
+</section>
+
+<!-- JAKOŚĆ -->
+<section id="jakosc">
+  <div data-anim="bottom" class="mx-auto max-w-6xl px-5 py-20">
+    <p class="eyebrow">Standardy jakości</p>
+    <h2 class="mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
+      Jakość wbudowana od pierwszego dnia, a nie dodawana na końcu.
+    </h2>
+    <p class="mt-4 max-w-2xl text-mute">
+      Cztery obszary, które sprawdzam w każdym projekcie, niezależnie od tego, jakich technologii użyję.
+    </p>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      <article class="rounded-xl border border-line bg-card p-6">
+        <h3 class="font-semibold">Wydajność</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">Dbam o Core Web Vitals: szybkie pierwsze wyświetlenie, stabilny układ i lekkie skrypty. Szybka strona jest wygodniejsza dla klientów i lepiej oceniana przez wyszukiwarki.</p>
+      </article>
+
+      <article class="rounded-xl border border-line bg-card p-6">
+        <h3 class="font-semibold">Dostępność</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">Odpowiedni kontrast, obsługa klawiaturą i semantyczny HTML sprawiają, że ze strony skorzysta więcej osób, także te korzystające z czytników ekranu.</p>
+      </article>
+
+      <article class="rounded-xl border border-line bg-card p-6">
+        <h3 class="font-semibold">SEO techniczne</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">Poprawna hierarchia nagłówków, unikalne tytuły i opisy podstron, dane strukturalne oraz mapa strony. To solidne podstawy, bez obietnic konkretnych pozycji w Google.</p>
+      </article>
+
+      <article class="rounded-xl border border-line bg-card p-6">
+        <h3 class="font-semibold">Bezpieczeństwo i hosting</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">Szyfrowane połączenie HTTPS, hosting statyczny i formularze obsługiwane bez własnego serwera, czyli mniej elementów, które mogą się zepsuć lub zostać zaatakowane.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WARSZTAT -->
+<section id="warsztat" class="flex justify-center bg-alt">
+  <div data-anim="left" class="flex w-full max-w-3xl flex-col items-center px-5 py-20 text-center">
+    <p class="eyebrow">Warsztat</p>
+    <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+      Powtarzalny proces, który skraca drogę do publikacji.
+    </h2>
+    <p class="mt-5 leading-relaxed text-mute">
+      Każdy projekt prowadzę w repozytorium, z automatycznym budowaniem stylów i wdrożeniem jedną komendą. Dzięki temu poprawki trafiają na stronę szybko, a Ty zawsze masz podgląd aktualnej wersji.
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div data-anim="bottom" class="mx-auto max-w-6xl px-5 py-20">
+    <div class="rounded-2xl border border-line bg-card p-8 text-center sm:p-12">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Masz pomysł na stronę dla swojej firmy?</h2>
+      <p class="mx-auto mt-3 max-w-xl text-mute">Opowiedz mi o nim. Dobiorę technologię do Twoich potrzeb i powiem, jak wygląda dalsza współpraca.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="index.html#kontakt" class="btn-cta inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 font-semibold text-brandInk">Porozmawiajmy o projekcie <i class="fa-solid fa-comments text-sm" aria-hidden="true"></i></a>
+        <a href="wspolpraca.html" class="btn-ghost inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3 font-semibold">Zobacz, jak pracuję <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- STOPKA -->
+<footer class="border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <p class="flex items-center gap-2.5 font-semibold">
+        <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand font-bold text-brandInk">KŁ</span>
+        Krystian Łyżwiński
+      </p>
+
+      <p class="mt-3 max-w-xs text-sm text-mute">
+        Tworzenie nowoczesnych stron internetowych i rozwiązań webowych dla firm oraz przedsiębiorców.
+      </p>
+    </div>
+
+    <nav class="text-sm" aria-label="Nawigacja w stopce">
+      <p class="font-semibold">Nawigacja</p>
+      <ul class="mt-3 space-y-2 text-mute">
+        <li><a href="index.html#o-mnie" class="hover:text-ink">O mnie</a></li>
+        <li><a href="index.html#uslugi" class="hover:text-ink">Usługi</a></li>
+        <li><a href="technologie.html" class="hover:text-ink">Technologie</a></li>
+        <li><a href="wspolpraca.html" class="hover:text-ink">Współpraca</a></li>
+        <li><a href="wspolpraca.html#faq" class="hover:text-ink">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="text-sm">
+      <p class="font-semibold">Kontakt i social media</p>
+      <ul class="mt-3 space-y-2 text-mute">
+        <li><a href="index.html#kontakt" class="hover:text-ink">Formularz kontaktowy</a></li>
+        <li>Kraków</li>
+        <li class="flex gap-3">
+          <a href="#" class="hover:text-ink">GitHub</a>
+          <a href="#" class="hover:text-ink">LinkedIn</a>
+          <a href="#" class="hover:text-ink">X</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-mute">
+      <p>© 2026 Krystian Łyżwiński. Wszelkie prawa zastrzeżone.</p>
+
+      <p class="flex gap-5">
+        <a href="#" class="hover:text-ink">Polityka prywatności</a>
+        <a href="#top" class="hover:text-ink">Wróć na górę</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

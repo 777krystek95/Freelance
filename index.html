@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Strony internetowe dla firm – Krystian Łyżwiński</title>
+  <meta name="description" content="Tworzę nowoczesne i responsywne strony internetowe dla firm. Indywidualne podejście, przejrzysta współpraca i rozwiązania dopasowane do Twojego biznesu.">
+  <link rel="canonical" href="https://prismatic-hamster-c89df1.netlify.app/">
+  <meta name="theme-color" content="#14532d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Strony internetowe dla firm – Krystian Łyżwiński">
+  <meta property="og:description" content="Nowoczesne, responsywne strony internetowe dla małych i średnich firm. Indywidualne podejście i przejrzysta współpraca.">
+  <meta property="og:url" content="https://prismatic-hamster-c89df1.netlify.app/">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Krystian Łyżwiński – strony internetowe dla firm",
+    "url": "https://prismatic-hamster-c89df1.netlify.app/",
+    "description": "Tworzenie nowoczesnych, responsywnych stron internetowych dla małych i średnich firm.",
+    "areaServed": "PL",
+    "address": { "@type": "PostalAddress", "addressLocality": "Kraków", "addressCountry": "PL" },
+    "founder": { "@type": "Person", "name": "Krystian Łyżwiński" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="stylesheet" href="dist/output.css">
+  <link rel="stylesheet" href="dist/main.css">
+  <script src="https://kit.fontawesome.com/23696a2a66.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="font-sans">
+
+<header class="header-in sticky top-0 z-40 border-b border-line bg-bg">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="index.html" class="flex items-center gap-2.5 font-semibold">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand font-bold text-brandInk">KŁ</span>
+      Krystian Łyżwiński
+    </a>
+
+    <nav class="hidden items-center gap-7 text-sm text-mute md:flex" aria-label="Główna nawigacja">
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#o-mnie"><i class="fa-solid fa-user text-xs" aria-hidden="true"></i>O mnie</a>
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#uslugi"><i class="fa-solid fa-briefcase text-xs" aria-hidden="true"></i>Usługi</a>
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="technologie.html"><i class="fa-solid fa-code text-xs" aria-hidden="true"></i>Technologie</a>
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="wspolpraca.html"><i class="fa-solid fa-handshake text-xs" aria-hidden="true"></i>Współpraca</a>
+      <a class="inline-flex items-center gap-1.5 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#kontakt"><i class="fa-solid fa-envelope text-xs" aria-hidden="true"></i>Kontakt</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="index.html#kontakt" class="btn-cta btn-cta--attention hidden rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brandInk items-center gap-2 sm:inline-flex">
+        Rozpocznij projekt <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+      </a>
+
+      <button id="menuBtn" class="burger-btn grid h-10 w-10 place-items-center rounded-lg border border-line md:hidden" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileNav">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="navOverlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Menu mobilne" inert>
+    <ul class="mobile-nav__list">
+      <li><a class="mobile-nav__link" href="index.html#o-mnie"><i class="fa-solid fa-user fa-fw" aria-hidden="true"></i>O mnie</a></li>
+      <li><a class="mobile-nav__link" href="index.html#uslugi"><i class="fa-solid fa-briefcase fa-fw" aria-hidden="true"></i>Usługi</a></li>
+      <li><a class="mobile-nav__link" href="technologie.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i>Technologie</a></li>
+      <li><a class="mobile-nav__link" href="wspolpraca.html"><i class="fa-solid fa-handshake fa-fw" aria-hidden="true"></i>Współpraca</a></li>
+      <li><a class="mobile-nav__link" href="index.html#kontakt"><i class="fa-solid fa-envelope fa-fw" aria-hidden="true"></i>Kontakt</a></li>
+    </ul>
+
+    <a href="index.html#kontakt" class="btn-cta mobile-nav__cta inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-brandInk">
+      Rozpocznij projekt <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section id="hero" class="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-[#06110a] text-white">
+  <canvas id="codeRain" class="absolute inset-0 -z-30 h-full w-full" aria-hidden="true"></canvas>
+
+  <video id="heroVideo" class="hero-video absolute inset-0 -z-20 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#06110a]/90 via-[#06110a]/70 to-[#06110a]/40" aria-hidden="true"></div>
+
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-[1.15fr_.85fr]">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/80 backdrop-blur">
+        <span class="h-2 w-2 rounded-full bg-[#4ade80]"></span>
+        Otwarty na współpracę z firmami
+      </p>
+
+      <h1 class="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+        Nowoczesne strony internetowe, które pomagają rozwijać Twój biznes.
+      </h1>
+
+      <p class="mt-6 font-mono text-base text-[#4ade80] sm:text-lg">
+        <span class="sr-only">Nowoczesny design. Przemyślana funkcjonalność. Rozwiązania dla Twojej firmy.</span>
+        <span aria-hidden="true">$ <span id="typed"></span><span class="caret"></span></span>
+      </p>
+
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
+        Tworzę nowoczesne strony internetowe dla małych i średnich firm oraz lokalnych przedsiębiorców. Pomagam profesjonalnie zaprezentować ofertę, zbudować wiarygodność w internecie i ułatwić klientom kontakt z Twoją firmą. Każdy projekt dopasowuję do potrzeb działalności i oczekiwań jej właściciela.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#uslugi" class="btn-cta inline-flex items-center gap-2 rounded-lg bg-[#4ade80] px-6 py-3 font-semibold text-[#052e16] [--cta-glow:#4ade80]">Poznaj moje usługi <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i></a>
+        <a href="#kontakt" class="btn-ghost btn-ghost--light inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/5 px-6 py-3 font-semibold backdrop-blur">Porozmawiajmy o projekcie <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur-md" aria-label="Moje podejście do projektu">
+      <div class="flex items-center justify-between border-b border-white/15 pb-3 text-xs">
+        <span class="font-mono text-white/60">moje-podejście.txt</span>
+        <span class="rounded-full bg-[#4ade80]/20 px-2.5 py-1 font-semibold text-[#4ade80]">Podejście do projektu</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 py-5 text-center">
+        <div>
+          <p class="text-3xl font-extrabold">5</p>
+          <p class="mt-1 text-xs text-white/60">Lat tworzenia</p>
+        </div>
+        <div>
+          <p class="text-3xl font-extrabold">1:1</p>
+          <p class="mt-1 text-xs text-white/60">Bezpośredni kontakt</p>
+        </div>
+        <div>
+          <p class="text-3xl font-extrabold">PL</p>
+          <p class="mt-1 text-xs text-white/60">Kraków i online</p>
+        </div>
+      </div>
+
+      <ul class="space-y-3 text-sm">
+        <li class="flex items-center justify-between">
+          <span class="text-white/70">Przemyślana struktura strony</span>
+          <span class="font-mono text-xs">Dbałość o szczegóły</span>
+        </li>
+        <li class="flex items-center justify-between">
+          <span class="text-white/70">Responsywność</span>
+          <span class="font-mono text-xs">Każde urządzenie</span>
+        </li>
+        <li class="flex items-center justify-between">
+          <span class="text-white/70">Nowoczesne technologie</span>
+          <span class="font-mono text-xs">Dobór do projektu</span>
+        </li>
+      </ul>
+
+      <div class="mt-5 h-1.5 overflow-hidden rounded-full bg-white/20">
+        <i class="block h-full w-full bg-[#4ade80]"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O MNIE -->
+<section id="o-mnie" class="bg-alt">
+  <div data-anim="right" class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[.8fr_1.2fr]">
+    <div class="grid aspect-square place-items-center rounded-2xl border border-line bg-card text-7xl font-extrabold text-brand" role="img" aria-label="Miejsce na zdjęcie Krystiana Łyżwińskiego">
+      KŁ
+    </div>
+
+    <div>
+      <p class="eyebrow">O mnie</p>
+
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+        Technologia, zaangażowanie i indywidualne podejście do każdego projektu.
+      </h2>
+
+      <p class="mt-5 leading-relaxed text-mute">
+        Nazywam się Krystian Łyżwiński. Od 5 lat tworzę strony i aplikacje internetowe, rozwijając swoje umiejętności w obszarze nowoczesnych technologii frontendowych. W pracy zwracam uwagę na estetykę, funkcjonalność i wygodę użytkowników.
+      </p>
+
+      <p class="mt-4 leading-relaxed text-mute">
+        Stawiam na bezpośrednią współpracę i jasną komunikację. Wspólnie określamy cel strony, porządkujemy najważniejsze informacje i dobieramy rozwiązania do charakteru Twojej firmy. Sam odpowiadam za przygotowanie strony, jej funkcjonalność i dopracowanie na różnych urządzeniach.
+      </p>
+
+      <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
+        <div>
+          <dt class="sr-only">Doświadczenie</dt>
+          <dd class="text-3xl font-extrabold">5 lat</dd>
+          <dd class="mt-1 text-sm text-mute">Doświadczenia we frontendzie</dd>
+        </div>
+        <div>
+          <dt class="sr-only">Współpraca</dt>
+          <dd class="text-3xl font-extrabold">1:1</dd>
+          <dd class="mt-1 text-sm text-mute">Bezpośredni kontakt</dd>
+        </div>
+        <div>
+          <dt class="sr-only">Lokalizacja</dt>
+          <dd class="text-3xl font-extrabold">PL</dd>
+          <dd class="mt-1 text-sm text-mute">Kraków i współpraca online</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- USŁUGI: sekcja statyczna, animowane tylko karty -->
+<section id="uslugi">
+  <div class="mx-auto max-w-6xl px-5 py-20">
+    <p class="eyebrow">Usługi</p>
+
+    <h2 class="mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
+      Strony internetowe dopasowane do potrzeb Twojej firmy.
+    </h2>
+
+    <p class="mt-4 max-w-2xl text-mute">
+      Niezależnie od tego, czy dopiero rozwijasz działalność, czy chcesz odświeżyć swoją obecną stronę, pomogę Ci stworzyć rozwiązanie dopasowane do Twoich potrzeb. Stawiam na przejrzystą prezentację oferty, wygodę użytkowania i spójny wizerunek firmy.
+    </p>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      <article data-anim="left" class="rounded-xl border border-line bg-card p-6 lg:col-span-3">
+        <h3 class="font-semibold">Strony firmowe</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">
+          Profesjonalne strony prezentujące firmę, ofertę i zakres usług. Przejrzysta struktura, estetyczny wygląd i intuicyjna nawigacja pomagają budować wiarygodność oraz ułatwiają klientom kontakt.
+        </p>
+      </article>
+
+      <article data-anim="right" class="rounded-xl border border-line bg-card p-6 lg:col-span-3">
+        <h3 class="font-semibold">Landing page’e</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">
+          Nowoczesne strony docelowe promujące konkretną usługę, produkt lub kampanię. Czytelny przekaz i przemyślany układ pomagają skupić uwagę odbiorcy na najważniejszych informacjach i zachęcić go do kontaktu.
+        </p>
+      </article>
+
+      <article data-anim="bottom" class="rounded-xl border border-line bg-card p-6 lg:col-span-2">
+        <h3 class="font-semibold">Rozwiązania na zamówienie</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">
+          Interaktywne interfejsy i aplikacje internetowe dopasowane do określonych potrzeb. Zakres funkcjonalności ustalamy indywidualnie, tak aby rozwiązanie wspierało sposób działania Twojej firmy.
+        </p>
+      </article>
+
+      <article data-anim="bottom" class="rounded-xl border border-line bg-card p-6 lg:col-span-2">
+        <h3 class="font-semibold">Redesign strony</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">
+          Odświeżenie wyglądu istniejącej strony, poprawa układu treści i nawigacji oraz dostosowanie witryny do aktualnych standardów. Zmiany planuję z uwzględnieniem dotychczasowej struktury strony.
+        </p>
+      </article>
+
+      <article data-anim="bottom" class="rounded-xl border border-line bg-card p-6 sm:col-span-2 lg:col-span-2">
+        <h3 class="font-semibold">Szybkość i responsywność</h3>
+        <p class="mt-2 text-sm leading-relaxed text-mute">
+          Dostosowanie strony do telefonów, tabletów i komputerów oraz prace nad jej wydajnością. Dbam o czytelność, wygodę obsługi i poprawne działanie najważniejszych elementów.
+        </p>
+      </article>
+    </div>
+  </div>
+
+  <!-- Linki do podstron (wewnętrzne linkowanie) -->
+  <div data-anim="bottom" class="mx-auto grid max-w-6xl gap-4 px-5 pb-20 sm:grid-cols-2">
+    <a href="technologie.html" class="rounded-xl border border-line bg-card p-6 transition hover:border-brand">
+      <p class="text-xs font-semibold text-brand">Technologie</p>
+      <h3 class="mt-1 font-semibold">Z czego korzystam i jak dobieram rozwiązania</h3>
+      <p class="mt-2 text-sm leading-relaxed text-mute">Stack, zasady doboru technologii do rodzaju projektu i standardy jakości, które stosuję w każdej realizacji.</p>
+      <span class="mt-4 inline-block text-sm font-semibold text-brand">Zobacz technologie →</span>
+    </a>
+
+    <a href="wspolpraca.html" class="rounded-xl border border-line bg-card p-6 transition hover:border-brand">
+      <p class="text-xs font-semibold text-brand">Współpraca</p>
+      <h3 class="mt-1 font-semibold">Proces pracy, zasady i odpowiedzi na pytania</h3>
+      <p class="mt-2 text-sm leading-relaxed text-mute">Pięć etapów od pierwszej rozmowy do publikacji, powody, dla których warto ze mną pracować, oraz najczęstsze pytania.</p>
+      <span class="mt-4 inline-block text-sm font-semibold text-brand">Zobacz, jak pracuję →</span>
+    </a>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="bg-alt">
+  <div data-anim="top" class="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Kontakt</p>
+
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+        Porozmawiajmy o stronie internetowej dla Twojej firmy.
+      </h2>
+
+      <p class="mt-5 max-w-md leading-relaxed text-mute">
+        Napisz kilka słów o swojej firmie i pomyśle na stronę. Poznam Twoje potrzeby, pomogę określić możliwy zakres prac i przedstawię kolejne kroki. Pierwsza rozmowa do niczego Cię nie zobowiązuje.
+      </p>
+
+      <div class="mt-8 space-y-2 rounded-xl border border-line bg-card p-5 text-sm">
+        <p>
+          <a class="font-semibold text-brand underline-offset-2 hover:underline" href="#kontakt">Formularz kontaktowy</a>
+        </p>
+
+        <p class="text-mute">Kraków · Współpraca zdalna na terenie całej Polski</p>
+
+        <p class="flex gap-4 pt-1 font-medium">
+          <a href="#" class="hover:text-brand">GitHub</a>
+          <a href="#" class="hover:text-brand">LinkedIn</a>
+          <a href="#" class="hover:text-brand">X / Twitter</a>
+        </p>
+      </div>
+    </div>
+
+    <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="rounded-2xl border border-line bg-card p-6" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="subject" value="Nowe zapytanie ze strony Krystian Łyżwiński">
+      <p class="hidden" aria-hidden="true">
+        <label>Nie wypełniaj tego pola: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+      </p>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block text-sm font-medium">
+          Imię
+          <input name="name" required autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Jan" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm">
+        </label>
+
+        <label class="block text-sm font-medium">
+          E-mail
+          <input name="email" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="jan@firma.pl" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm">
+        </label>
+
+        <label class="block text-sm font-medium">
+          Telefon <span class="font-normal text-mute">(opcjonalnie)</span>
+          <input name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+48 600 000 000" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm">
+        </label>
+
+        <label class="block text-sm font-medium">
+          Temat <span class="font-normal text-mute">(opcjonalnie)</span>
+          <input name="topic" maxlength="120" placeholder="Nowa strona lub redesign" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm">
+        </label>
+      </div>
+
+      <label class="mt-4 block text-sm font-medium">
+        Wiadomość
+        <textarea name="message" required rows="5" maxlength="3000" placeholder="Napisz krótko o swojej firmie, obecnej stronie (jeśli ją masz) i planowanym terminie startu…" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm"></textarea>
+      </label>
+
+      <p id="formStatus" class="mt-3 min-h-[1.25rem] text-sm" role="status" aria-live="polite"></p>
+
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-mute">Wysłanie wiadomości do niczego nie zobowiązuje.</p>
+
+        <button type="submit" class="btn-cta inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brandInk disabled:cursor-not-allowed disabled:opacity-60">
+          Wyślij zapytanie <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- STOPKA -->
+<footer class="border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <p class="flex items-center gap-2.5 font-semibold">
+        <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand font-bold text-brandInk">KŁ</span>
+        Krystian Łyżwiński
+      </p>
+
+      <p class="mt-3 max-w-xs text-sm text-mute">
+        Tworzenie nowoczesnych stron internetowych i rozwiązań webowych dla firm oraz przedsiębiorców.
+      </p>
+    </div>
+
+    <nav class="text-sm" aria-label="Nawigacja w stopce">
+      <p class="font-semibold">Nawigacja</p>
+      <ul class="mt-3 space-y-2 text-mute">
+        <li><a href="index.html#o-mnie" class="hover:text-ink">O mnie</a></li>
+        <li><a href="index.html#uslugi" class="hover:text-ink">Usługi</a></li>
+        <li><a href="technologie.html" class="hover:text-ink">Technologie</a></li>
+        <li><a href="wspolpraca.html" class="hover:text-ink">Współpraca</a></li>
+        <li><a href="wspolpraca.html#faq" class="hover:text-ink">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="text-sm">
+      <p class="font-semibold">Kontakt i social media</p>
+      <ul class="mt-3 space-y-2 text-mute">
+        <li><a href="index.html#kontakt" class="hover:text-ink">Formularz kontaktowy</a></li>
+        <li>Kraków</li>
+        <li class="flex gap-3">
+          <a href="#" class="hover:text-ink">GitHub</a>
+          <a href="#" class="hover:text-ink">LinkedIn</a>
+          <a href="#" class="hover:text-ink">X</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-mute">
+      <p>© 2026 Krystian Łyżwiński. Wszelkie prawa zastrzeżone.</p>
+
+      <p class="flex gap-5">
+        <a href="#" class="hover:text-ink">Polityka prywatności</a>
+        <a href="#top" class="hover:text-ink">Wróć na górę</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

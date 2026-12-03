@@ -418,6 +418,51 @@ function initScrollTop() {
 }
 
 // --------------------------------------------------------------------------
+// Przełącznik motywu jasny / ciemny
+// Bez wyboru użytkownika strona idzie za ustawieniami systemu. Kliknięcie
+// zapisuje wybór w localStorage (wczytuje go skrypt w <head>, przed CSS).
+// --------------------------------------------------------------------------
+function initThemeToggle() {
+  const button = document.getElementById("themeToggle");
+  if (!button) return;
+
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const BAR_COLORS = { light: "#f7f8f6", dark: "#0f1511" }; // pasek przeglądarki na telefonie
+
+  const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+
+  const updateUi = () => {
+    const theme = currentTheme();
+    button.setAttribute("aria-label", theme === "dark" ? "Włącz jasny motyw" : "Włącz ciemny motyw");
+    themeColorMeta?.setAttribute("content", BAR_COLORS[theme]);
+  };
+
+  button.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+
+    // Płynne przejście kolorów tylko na czas zmiany motywu
+    if (!prefersReducedMotion) {
+      root.classList.add("theme-transition");
+      setTimeout(() => root.classList.remove("theme-transition"), 400);
+    }
+
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // np. tryb prywatny – motyw działa, tylko się nie zapamięta
+    }
+    updateUi();
+  });
+
+  // Zmiana motywu w systemie (gdy użytkownik nic nie wybrał)
+  systemDark.addEventListener("change", updateUi);
+  updateUi();
+}
+
+// --------------------------------------------------------------------------
 // Start
 // --------------------------------------------------------------------------
 initMobileMenu();
@@ -429,3 +474,4 @@ initHeroVideo();
 initTyping();
 initStackPicker();
 initScrollTop();
+initThemeToggle();

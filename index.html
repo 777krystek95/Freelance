@@ -7,7 +7,8 @@
   <title>Strony internetowe dla firm – Krystian Łyżwiński</title>
   <meta name="description" content="Tworzę nowoczesne i responsywne strony internetowe dla firm. Indywidualne podejście, przejrzysta współpraca i rozwiązania dopasowane do Twojego biznesu.">
   <link rel="canonical" href="https://prismatic-hamster-c89df1.netlify.app/">
-  <meta name="theme-color" content="#14532d">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f1511">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
@@ -32,7 +33,14 @@
   <link rel="preload" href="dist/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="dist/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    // Przed wczytaniem CSS: klasa "js" i zapisany motyw (bez mignięcia złego koloru)
+    document.documentElement.classList.add("js");
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
 
   <link rel="stylesheet" href="dist/output.css">
   <link rel="stylesheet" href="dist/main.css">
@@ -60,6 +68,11 @@
       <a href="index.html#kontakt" class="btn-cta btn-cta--attention hidden rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brandInk items-center gap-2 sm:inline-flex">
         Rozpocznij projekt <i class="fa-solid fa-rocket" aria-hidden="true"></i>
       </a>
+
+      <button id="themeToggle" type="button" class="theme-toggle grid h-10 w-10 place-items-center rounded-lg border border-line" aria-label="Przełącz motyw">
+        <i class="fa-solid fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        <i class="fa-solid fa-sun theme-toggle__sun" aria-hidden="true"></i>
+      </button>
 
       <button id="menuBtn" class="burger-btn grid h-10 w-10 place-items-center rounded-lg border border-line md:hidden" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileNav">
         <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>

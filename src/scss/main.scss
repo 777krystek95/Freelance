@@ -49,20 +49,83 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
   --soft: #1c2c21;
 }
 
+// Motyw: domyślnie według ustawień systemu, a przełącznik w nagłówku
+// nadpisuje go atrybutem <html data-theme="light|dark"> (zapisany w localStorage).
+// `color-scheme` mówi przeglądarce, jaki motyw ma strona: formularze i paski
+// przewijania dopasowują się same, a Chrome/Opera nie przyciemniają jej "na siłę".
 :root {
   @include light;
-   --shift-x: clamp(60px, 20vw, 400px); // 375px → 75px, 1440px → 288px, max 400px
+  color-scheme: light;
+  --shift-x: clamp(60px, 20vw, 400px); // 375px → 75px, 1440px → 288px, max 400px
   --shift-y: 200px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     @include dark;
+    color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
   @include dark;
+  color-scheme: dark;
+}
+
+// Płynna zmiana kolorów tylko w momencie przełączenia (klasę dodaje JS na chwilę)
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease !important;
+}
+
+// ---------- Przełącznik motywu ----------
+.theme-toggle {
+  color: var(--ink);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+
+  i {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  // W jasnym motywie widać księżyc (kliknij → ciemny), w ciemnym słońce
+  .theme-toggle__sun {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+
+      i {
+        transform: rotate(-20deg) scale(1.1);
+      }
+    }
+  }
+}
+
+@mixin theme-toggle-dark {
+  .theme-toggle__sun {
+    display: inline-block;
+  }
+  .theme-toggle__moon {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include theme-toggle-dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include theme-toggle-dark;
 }
 
 // ---------- Baza ----------

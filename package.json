@@ -5,8 +5,9 @@
   "scripts": {
     "watch:tailwind": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
     "watch:sass": "sass src/scss/main.scss dist/main.css --watch",
-    "dev": "concurrently \"npm:watch:tailwind\" \"npm:watch:sass\"",
-    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify && sass src/scss/main.scss dist/main.css --style=compressed",
+    "fonts": "node scripts/copy-fonts.js",
+    "dev": "npm run fonts && concurrently \"npm:watch:tailwind\" \"npm:watch:sass\"",
+    "build": "npm run fonts && tailwindcss -i ./src/input.css -o ./dist/output.css --minify && sass src/scss/main.scss dist/main.css --style=compressed",
     "prepare:public": "node -e \"const fs=require('fs');fs.rmSync('public',{recursive:true,force:true});fs.mkdirSync('public');['index.html','technologie.html','wspolpraca.html','robots.txt','sitemap.xml','dist','js'].forEach(p=>fs.cpSync(p,'public/'+p,{recursive:true}))\"",
     "deploy": "npm run build && npm run prepare:public"
   },
@@ -15,6 +16,8 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "concurrently": "^10.0.7",
     "sass": "^1.108.2",
     "tailwindcss": "^3.4.19"

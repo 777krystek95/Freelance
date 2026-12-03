@@ -4,8 +4,13 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+      },
+      // Plus Jakarta Sans jest szerszy od Intera – przy domyślnym -0.025em
+      // litery w grubych nagłówkach się sklejają, a przed , i . robi się dziura.
+      letterSpacing: {
+        tight: "-0.012em",
       },
       colors: {
         bg: "var(--bg)",

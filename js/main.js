@@ -14,7 +14,7 @@ function initMobileMenu() {
 
   const overlay = document.getElementById("navOverlay");
   const pageContent = document.querySelectorAll("main, footer");
-  const desktop = window.matchMedia("(min-width: 768px)");
+  const desktop = window.matchMedia("(min-width: 1024px)");
 
   const isOpen = () => button.getAttribute("aria-expanded") === "true";
 
@@ -49,7 +49,7 @@ function initMobileMenu() {
     if (event.key === "Escape" && isOpen()) setOpen(false, { returnFocus: true });
   });
 
-  // Po obróceniu telefonu / poszerzeniu okna do wersji desktop menu się zamyka
+  // Po poszerzeniu okna do wersji desktop (od 1024 px) menu się zamyka
   desktop.addEventListener("change", (event) => {
     if (event.matches && isOpen()) setOpen(false);
   });

@@ -341,7 +341,7 @@ $drawer-speed: 0.45s;
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   // Przyciemnienie strony pod panelem (klik zamyka menu)
   .nav-overlay {
     display: block;

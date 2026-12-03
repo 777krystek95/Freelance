@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logo – podgląd</title>
+  <style>
+    body { margin: 0; padding: 32px; font-family: system-ui, sans-serif; background: #e9ece9; color: #16221b; }
+    h2 { font-size: 14px; font-weight: 600; margin: 28px 0 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 16px; }
+    .tile { border-radius: 14px; padding: 28px 32px; display: flex; align-items: center; gap: 24px; }
+    .dark { background: #0f1511; }
+    .light { background: #f3f6f3; border: 1px solid #cbd8ce; }
+    .sizes img { display: block; }
+  </style>
+</head>
+<body>
+  <h2>Logo poziome – ciemne i jasne tło</h2>
+  <div class="row">
+    <div class="tile dark"><img src="logo-ciemne-tlo.svg" alt="Logo na ciemne tło" width="352" height="64"></div>
+    <div class="tile light"><img src="logo-jasne-tlo.svg" alt="Logo na jasne tło" width="352" height="64"></div>
+  </div>
+
+  <h2>Znak w różnych rozmiarach</h2>
+  <div class="row">
+    <div class="tile dark sizes">
+      <img src="logo-znak.svg" alt="" width="128" height="128">
+      <img src="logo-znak.svg" alt="" width="64" height="64">
+      <img src="logo-znak.svg" alt="" width="40" height="40">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <img src="favicon.svg" alt="" width="16" height="16">
+    </div>
+    <div class="tile light sizes">
+      <img src="logo-znak.svg" alt="" width="128" height="128">
+      <img src="logo-znak.svg" alt="" width="64" height="64">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <img src="favicon.svg" alt="" width="16" height="16">
+    </div>
+  </div>
+</body>
+</html>

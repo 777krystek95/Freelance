@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Krystian Łyżwiński – logo">
+  <rect width="64" height="64" rx="15" fill="#06110a"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5">
+    <path d="M15 18v28" stroke="#e8efe9"/>
+    <path d="M27.5 18L19.5 32L27.5 46" stroke="#4ade80"/>
+    <path d="M37 18v28h12" stroke="#e8efe9"/>
+    <path d="M33.5 37l8-11" stroke="#4ade80"/>
+  </g>
+</svg>

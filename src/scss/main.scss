@@ -24,12 +24,12 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
 
 // ---------- Tokeny kolorów ----------
 @mixin light {
-  --bg: #f7f8f6;
-  --alt: #eef1ec;
+  --bg: #f3f6f3;
+  --alt: #d5e3d8; // wyraźnie ciemniejsze, zielonkawe sekcje na zmianę z jasnymi
   --card: #fff;
   --ink: #16221b;
-  --mute: #586358;
-  --line: #dde3da;
+  --mute: #4f5b50; // ciemniejszy, żeby był czytelny także na --alt
+  --line: #cbd8ce;
   --brand: #14532d;
   --brand-ink: #fff;
   --danger: #b42318;
@@ -49,27 +49,20 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
   --soft: #1c2c21;
 }
 
-// Motyw: domyślnie według ustawień systemu, a przełącznik w nagłówku
-// nadpisuje go atrybutem <html data-theme="light|dark"> (zapisany w localStorage).
+// Motyw: domyślnie ciemny (niezależnie od ustawień systemu). Jasny włącza
+// przełącznik w nagłówku: <html data-theme="light"> (zapisany w localStorage).
 // `color-scheme` mówi przeglądarce, jaki motyw ma strona: formularze i paski
 // przewijania dopasowują się same, a Chrome/Opera nie przyciemniają jej "na siłę".
 :root {
-  @include light;
-  color-scheme: light;
+  @include dark;
+  color-scheme: dark;
   --shift-x: clamp(60px, 20vw, 400px); // 375px → 75px, 1440px → 288px, max 400px
   --shift-y: 200px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    @include dark;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  @include dark;
-  color-scheme: dark;
+:root[data-theme="light"] {
+  @include light;
+  color-scheme: light;
 }
 
 // Płynna zmiana kolorów tylko w momencie przełączenia (klasę dodaje JS na chwilę)
@@ -92,8 +85,8 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
 
-  // W jasnym motywie widać księżyc (kliknij → ciemny), w ciemnym słońce
-  .theme-toggle__sun {
+  // W ciemnym motywie widać słońce (kliknij → jasny), w jasnym księżyc
+  .theme-toggle__moon {
     display: none;
   }
 
@@ -109,23 +102,13 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
   }
 }
 
-@mixin theme-toggle-dark {
-  .theme-toggle__sun {
+:root[data-theme="light"] {
+  .theme-toggle__moon {
     display: inline-block;
   }
-  .theme-toggle__moon {
+  .theme-toggle__sun {
     display: none;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    @include theme-toggle-dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  @include theme-toggle-dark;
 }
 
 // ---------- Baza ----------

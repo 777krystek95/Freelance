@@ -419,19 +419,18 @@ function initScrollTop() {
 
 // --------------------------------------------------------------------------
 // Przełącznik motywu jasny / ciemny
-// Bez wyboru użytkownika strona idzie za ustawieniami systemu. Kliknięcie
-// zapisuje wybór w localStorage (wczytuje go skrypt w <head>, przed CSS).
+// Domyślnie ciemny. Kliknięcie zapisuje wybór w localStorage
+// (wczytuje go skrypt w <head>, przed CSS).
 // --------------------------------------------------------------------------
 function initThemeToggle() {
   const button = document.getElementById("themeToggle");
   if (!button) return;
 
   const root = document.documentElement;
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const BAR_COLORS = { light: "#f7f8f6", dark: "#0f1511" }; // pasek przeglądarki na telefonie
+  const BAR_COLORS = { light: "#f3f6f3", dark: "#0f1511" }; // pasek przeglądarki na telefonie
 
-  const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+  const currentTheme = () => (root.dataset.theme === "light" ? "light" : "dark");
 
   const updateUi = () => {
     const theme = currentTheme();
@@ -457,8 +456,6 @@ function initThemeToggle() {
     updateUi();
   });
 
-  // Zmiana motywu w systemie (gdy użytkownik nic nie wybrał)
-  systemDark.addEventListener("change", updateUi);
   updateUi();
 }
 

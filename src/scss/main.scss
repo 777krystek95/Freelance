@@ -81,7 +81,7 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
   color: var(--ink);
   transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 
-  i {
+  .icon {
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
 
@@ -95,7 +95,7 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
       border-color: var(--brand);
       color: var(--brand);
 
-      i {
+      .icon {
         transform: rotate(-20deg) scale(1.1);
       }
     }
@@ -128,6 +128,17 @@ body {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+// ---------- Ikony (lokalny sprite img/icons.svg, zamiast Font Awesome Kit) ----------
+// Rozmiar jak przy foncie: wysokość 1em, więc text-xs / text-sm na ikonie działa jak wcześniej.
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  fill: currentColor;
 }
 
 // ---------- Przyciski CTA ----------
@@ -403,7 +414,7 @@ $drawer-speed: 0.45s;
     font-weight: 500;
     transition: background-color 0.2s ease, color 0.2s ease;
 
-    i {
+    .icon {
       color: var(--mute);
       transition: color 0.2s ease;
     }
@@ -417,7 +428,7 @@ $drawer-speed: 0.45s;
       color: var(--brand);
       font-weight: 700;
 
-      i {
+      .icon {
         color: var(--brand);
       }
     }

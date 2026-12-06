@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Polityka prywatności i cookies – Krystian Łyżwiński</title>
+  <meta name="description" content="Kto przetwarza dane z formularza kontaktowego, w jakim celu i jak długo, jakie masz prawa oraz jak strona korzysta z plików cookies i pamięci przeglądarki.">
+  <link rel="canonical" href="https://prismatic-hamster-c89df1.netlify.app/polityka-prywatnosci.html">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f1511">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Polityka prywatności i cookies – Krystian Łyżwiński">
+  <meta property="og:description" content="Kto przetwarza dane z formularza kontaktowego, w jakim celu i jak długo, jakie masz prawa oraz jak strona korzysta z plików cookies i pamięci przeglądarki.">
+  <meta property="og:url" content="https://prismatic-hamster-c89df1.netlify.app/polityka-prywatnosci.html">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://prismatic-hamster-c89df1.netlify.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Polityka prywatności", "item": "https://prismatic-hamster-c89df1.netlify.app/polityka-prywatnosci.html" }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="dist/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="dist/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    // Przed wczytaniem CSS: klasa "js" i zapisany motyw (bez mignięcia złego koloru)
+    document.documentElement.classList.add("js");
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="dist/output.css">
+  <link rel="stylesheet" href="dist/main.css">
+</head>
+
+<body class="font-sans">
+
+<header class="header-in sticky top-0 z-40 border-b border-line bg-bg">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="index.html" class="flex items-center gap-2.5 whitespace-nowrap font-semibold">
+      <img src="img/logo.svg" alt="" width="36" height="36" class="h-9 w-9 shrink-0">
+      Krystian Łyżwiński
+    </a>
+
+    <nav class="hidden items-center gap-5 text-sm text-mute lg:flex xl:gap-7" aria-label="Główna nawigacja">
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#o-mnie"><svg class="icon fa-user text-xs" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#user"/></svg>O mnie</a>
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#uslugi"><svg class="icon fa-briefcase text-xs" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#briefcase"/></svg>Usługi</a>
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="technologie.html"><svg class="icon fa-code text-xs" width="1.25em" height="1em" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#code"/></svg>Technologie</a>
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="wspolpraca.html"><svg class="icon fa-handshake text-xs" width="1.25em" height="1em" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#handshake"/></svg>Współpraca</a>
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#kontakt"><svg class="icon fa-envelope text-xs" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#envelope"/></svg>Kontakt</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="index.html#kontakt" class="btn-cta btn-cta--attention hidden rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brandInk items-center gap-2 whitespace-nowrap sm:inline-flex">
+        Rozpocznij projekt <svg class="icon fa-rocket" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#rocket"/></svg>
+      </a>
+
+      <button id="themeToggle" type="button" class="theme-toggle grid h-10 w-10 place-items-center rounded-lg border border-line" aria-label="Przełącz motyw">
+        <svg class="icon fa-moon theme-toggle__moon" width="0.75em" height="1em" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#moon"/></svg>
+        <svg class="icon fa-sun theme-toggle__sun" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#sun"/></svg>
+      </button>
+
+      <button id="menuBtn" class="burger-btn grid h-10 w-10 place-items-center rounded-lg border border-line lg:hidden" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileNav">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="navOverlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Menu mobilne" inert>
+    <a href="index.html" class="mobile-nav__brand">
+      <img src="img/logo.svg" alt="" width="36" height="36" class="h-9 w-9 shrink-0">
+      Krystian Łyżwiński
+    </a>
+
+    <ul class="mobile-nav__list">
+      <li><a class="mobile-nav__link" href="index.html#o-mnie"><svg class="icon fa-user" width="1.25em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#user"/></svg>O mnie</a></li>
+      <li><a class="mobile-nav__link" href="index.html#uslugi"><svg class="icon fa-briefcase" width="1.25em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#briefcase"/></svg>Usługi</a></li>
+      <li><a class="mobile-nav__link" href="technologie.html"><svg class="icon fa-code" width="1.25em" height="1em" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#code"/></svg>Technologie</a></li>
+      <li><a class="mobile-nav__link" href="wspolpraca.html"><svg class="icon fa-handshake" width="1.25em" height="1em" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#handshake"/></svg>Współpraca</a></li>
+      <li><a class="mobile-nav__link" href="index.html#kontakt"><svg class="icon fa-envelope" width="1.25em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#envelope"/></svg>Kontakt</a></li>
+    </ul>
+
+    <a href="index.html#kontakt" class="btn-cta mobile-nav__cta inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-brandInk">
+      Rozpocznij projekt <svg class="icon fa-rocket" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#rocket"/></svg>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- NAGŁÓWEK PODSTRONY -->
+<section class="border-b border-line bg-alt">
+  <div class="mx-auto max-w-6xl px-5 py-14 md:py-20">
+    <nav aria-label="Okruszki">
+      <ol class="flex items-center gap-2 text-sm text-mute">
+        <li><a href="index.html" class="hover:text-ink">Strona główna</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink">Polityka prywatności</li>
+      </ol>
+    </nav>
+
+    <p class="eyebrow mt-8">Prywatność</p>
+    <h1 class="mt-2 max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+      Polityka prywatności i plików cookies.
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-mute">
+      W prostych słowach: jakie dane zbieram przez formularz kontaktowy, po co, jak długo je przechowuję i jakie masz prawa. Strona nie używa plików cookies ani narzędzi śledzących.
+    </p>
+    <p class="mt-4 text-sm text-mute">Ostatnia aktualizacja: 6 grudnia 2026</p>
+  </div>
+</section>
+
+<section>
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[14rem_1fr]">
+
+    <!-- SPIS TREŚCI -->
+    <nav aria-label="Spis treści" class="text-sm lg:sticky lg:top-24 lg:self-start">
+      <p class="font-semibold">Spis treści</p>
+      <ol class="mt-3 space-y-2 text-mute">
+        <li><a href="#administrator" class="hover:text-ink">1. Administrator danych</a></li>
+        <li><a href="#dane" class="hover:text-ink">2. Jakie dane zbieram</a></li>
+        <li><a href="#cele" class="hover:text-ink">3. Cele i podstawy prawne</a></li>
+        <li><a href="#dobrowolnosc" class="hover:text-ink">4. Czy muszę podać dane</a></li>
+        <li><a href="#odbiorcy" class="hover:text-ink">5. Komu przekazuję dane</a></li>
+        <li><a href="#poza-eog" class="hover:text-ink">6. Przekazanie poza EOG</a></li>
+        <li><a href="#okres" class="hover:text-ink">7. Jak długo przechowuję dane</a></li>
+        <li><a href="#prawa" class="hover:text-ink">8. Twoje prawa</a></li>
+        <li><a href="#profilowanie" class="hover:text-ink">9. Profilowanie</a></li>
+        <li><a href="#cookies" class="hover:text-ink">10. Cookies i pamięć przeglądarki</a></li>
+        <li><a href="#zmiany" class="hover:text-ink">11. Zmiany polityki</a></li>
+      </ol>
+    </nav>
+
+    <article class="legal max-w-3xl">
+      <h2 id="administrator" style="margin-top:0">1. Administrator danych</h2>
+      <p>
+        Administratorem Twoich danych osobowych, czyli osobą, która decyduje o tym, jak i po co są przetwarzane, jest
+        <strong>Krystian Łyżwiński</strong>, osoba fizyczna prowadząca działalność nierejestrowaną (na podstawie art. 5 ust. 1 ustawy – Prawo przedsiębiorców).
+      </p>
+      <p>
+        We wszystkich sprawach dotyczących danych osobowych możesz się ze mną skontaktować pod adresem e-mail:
+        <a href="mailto:krystian.lyzwinski@onet.pl">krystian.lyzwinski@onet.pl</a>.
+      </p>
+
+      <h2 id="dane">2. Jakie dane zbieram</h2>
+      <p>Gdy wysyłasz wiadomość przez <a href="index.html#kontakt">formularz kontaktowy</a>, przetwarzam:</p>
+      <ul>
+        <li><strong>imię</strong> i <strong>adres e-mail</strong> – żeby wiedzieć, komu i gdzie odpowiedzieć,</li>
+        <li><strong>numer telefonu</strong> – tylko jeśli go podasz (pole jest opcjonalne),</li>
+        <li><strong>temat i treść wiadomości</strong> oraz dane, które sam(a) w niej przekażesz,</li>
+        <li><strong>datę wysłania wiadomości</strong> i dane techniczne potrzebne do jej dostarczenia i ochrony przed spamem (np. adres IP).</li>
+      </ul>
+      <p>
+        Jeśli napiszesz do mnie bezpośrednio e-mailem, przetwarzam dane z tej korespondencji w taki sam sposób.
+        Podczas przeglądania strony serwer hostingowy zapisuje też standardowe dane techniczne (adres IP, rodzaj przeglądarki, czas wizyty) w celu zapewnienia bezpieczeństwa i poprawnego działania strony.
+      </p>
+
+      <h2 id="cele">3. Cele i podstawy prawne przetwarzania</h2>
+      <ul>
+        <li>
+          <strong>Odpowiedź na Twoją wiadomość i przygotowanie oferty</strong> – podstawą jest podjęcie działań przed zawarciem umowy na Twoje żądanie
+          (art. 6 ust. 1 lit. b RODO), a gdy piszesz w imieniu firmy – mój prawnie uzasadniony interes, czyli możliwość odpowiedzi na zapytanie (art. 6 ust. 1 lit. f RODO).
+        </li>
+        <li>
+          <strong>Realizacja umowy</strong>, jeśli zdecydujemy się na współpracę (art. 6 ust. 1 lit. b RODO), oraz wypełnienie obowiązków wynikających z przepisów podatkowych – prowadzenie uproszczonej ewidencji sprzedaży i wystawienie rachunku lub faktury, jeśli o nią poprosisz (art. 6 ust. 1 lit. c RODO).
+        </li>
+        <li>
+          <strong>Ustalenie, dochodzenie lub obrona roszczeń</strong> – jeśli zajdzie taka potrzeba (art. 6 ust. 1 lit. f RODO).
+        </li>
+        <li>
+          <strong>Bezpieczeństwo strony i ochrona przed spamem</strong> – mój prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).
+        </li>
+      </ul>
+      <p>Nie wysyłam newslettera ani reklam i nie wykorzystuję Twoich danych do celów marketingowych bez Twojej wyraźnej zgody.</p>
+
+      <h2 id="dobrowolnosc">4. Czy muszę podać dane?</h2>
+      <p>
+        Podanie danych jest dobrowolne. Bez imienia, adresu e-mail i treści wiadomości nie będę jednak w stanie odpowiedzieć na Twoje zapytanie.
+        Numer telefonu i temat są opcjonalne.
+      </p>
+
+      <h2 id="odbiorcy">5. Komu przekazuję dane</h2>
+      <p>Nie sprzedaję danych i nie udostępniam ich innym firmom w celach marketingowych. Dane mogą trafić wyłącznie do:</p>
+      <ul>
+        <li><strong>Netlify, Inc.</strong> (USA) – hosting strony i obsługa formularza kontaktowego, w tym automatyczne filtrowanie spamu; Netlify przetwarza dane wyłącznie na moje polecenie, na podstawie umowy powierzenia przetwarzania,</li>
+        <li><strong>dostawca poczty e-mail</strong>, przez którego prowadzę korespondencję – Onet Poczta (Ringier Axel Springer Polska sp. z o.o.),</li>
+        <li><strong>organy publiczne</strong>, np. urząd skarbowy – wyłącznie wtedy, gdy wymagają tego przepisy prawa. Ewidencję sprzedaży i rozliczenia podatkowe prowadzę samodzielnie, bez udziału biura rachunkowego.</li>
+      </ul>
+
+      <h2 id="poza-eog">6. Przekazanie danych poza Europejski Obszar Gospodarczy</h2>
+      <p>
+        Netlify, Inc. ma siedzibę w Stanach Zjednoczonych, dlatego dane z formularza mogą być przetwarzane poza EOG.
+        Odbywa się to na podstawie mechanizmów przewidzianych w RODO – w szczególności programu <strong>EU-U.S. Data Privacy Framework</strong>
+        lub <strong>standardowych klauzul umownych</strong> zatwierdzonych przez Komisję Europejską – które zapewniają ochronę danych na poziomie zbliżonym do obowiązującego w Unii.
+      </p>
+
+      <h2 id="okres">7. Jak długo przechowuję dane</h2>
+      <ul>
+        <li><strong>Zapytanie, które nie zakończyło się współpracą</strong> – przez czas prowadzenia korespondencji, a następnie nie dłużej niż 12 miesięcy od ostatniego kontaktu, na wypadek kontynuacji rozmowy.</li>
+        <li><strong>Współpraca</strong> – przez czas trwania umowy, a potem do upływu okresu przedawnienia roszczeń oraz przez czas wymagany przepisami podatkowymi (zwykle 5 lat od końca roku, w którym powstał obowiązek podatkowy).</li>
+        <li><strong>Dane techniczne serwera</strong> – przez okres ustalony przez dostawcę hostingu, zwykle nie dłużej niż kilka tygodni.</li>
+      </ul>
+
+      <h2 id="prawa">8. Twoje prawa</h2>
+      <p>W związku z przetwarzaniem danych masz prawo do:</p>
+      <ul>
+        <li><strong>dostępu</strong> do swoich danych i otrzymania ich kopii,</li>
+        <li><strong>sprostowania</strong> (poprawienia) nieprawidłowych danych,</li>
+        <li><strong>usunięcia</strong> danych („prawo do bycia zapomnianym”),</li>
+        <li><strong>ograniczenia przetwarzania</strong>,</li>
+        <li><strong>przeniesienia danych</strong> do innego administratora,</li>
+        <li><strong>sprzeciwu</strong> wobec przetwarzania opartego na prawnie uzasadnionym interesie,</li>
+        <li>
+          <strong>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych</strong> (ul. Stawki 2, 00-193 Warszawa,
+          <a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>), jeśli uznasz, że przetwarzam Twoje dane niezgodnie z prawem.
+        </li>
+      </ul>
+      <p>
+        Aby skorzystać z tych praw – np. poprosić o usunięcie wiadomości z formularza – napisz na <a href="mailto:krystian.lyzwinski@onet.pl">krystian.lyzwinski@onet.pl</a>.
+        Odpowiem bez zbędnej zwłoki, najpóźniej w ciągu miesiąca.
+      </p>
+
+      <h2 id="profilowanie">9. Zautomatyzowane decyzje i profilowanie</h2>
+      <p>Nie podejmuję wobec Ciebie decyzji w sposób zautomatyzowany i nie profiluję Twoich danych.</p>
+
+      <h2 id="cookies">10. Pliki cookies i pamięć przeglądarki</h2>
+      <p>
+        <strong>Ta strona nie używa plików cookies.</strong> Nie korzysta też z narzędzi analitycznych (np. Google Analytics), pikseli reklamowych ani wtyczek mediów społecznościowych,
+        a fonty i ikony są wczytywane z mojego serwera – nie z serwerów firm zewnętrznych. Dlatego nie wyświetlam banera z prośbą o zgodę na cookies.
+      </p>
+      <h3>Co zapisuje strona w Twojej przeglądarce</h3>
+      <p>
+        Jedyną informacją, jaką strona zapisuje na Twoim urządzeniu, jest <strong>wybrany motyw kolorystyczny</strong> (jasny lub ciemny) – w pamięci przeglądarki
+        (<code>localStorage</code>, klucz <code>theme</code>). Zapis powstaje tylko wtedy, gdy klikniesz przełącznik motywu, nie zawiera danych osobowych i nie jest nigdzie wysyłany.
+        Jest niezbędny do działania funkcji, z której sam(a) korzystasz, dlatego nie wymaga zgody.
+      </p>
+
+      <div class="not-prose mt-6 rounded-xl border border-line bg-card p-5">
+        <p class="font-semibold text-ink" style="margin-top:0">Zarządzaj zapisanymi ustawieniami</p>
+        <p class="mt-1 text-sm">Usuń zapisany motyw – strona wróci do ustawień domyślnych.</p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button type="button" id="clearSiteData" class="btn-ghost inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink">Usuń zapisane ustawienia</button>
+          <p id="clearSiteDataStatus" class="text-sm" role="status" aria-live="polite" style="margin-top:0"></p>
+        </div>
+      </div>
+
+      <p>
+        Możesz też w każdej chwili wyczyścić dane strony w ustawieniach swojej przeglądarki (zwykle: Ustawienia → Prywatność → Pliki cookie i dane witryn).
+        Jeśli w przyszłości dodam na stronie narzędzia, które wymagają Twojej zgody, przed ich uruchomieniem zapytam Cię o nią i zaktualizuję tę politykę.
+      </p>
+
+      <h2 id="zmiany">11. Zmiany polityki prywatności</h2>
+      <p>
+        Mogę aktualizować tę politykę, np. gdy zmienią się przepisy lub sposób działania strony. Aktualna wersja jest zawsze dostępna na tej stronie,
+        a data ostatniej zmiany znajduje się na górze.
+      </p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- STOPKA -->
+<footer class="border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <p class="flex items-center gap-2.5 font-semibold">
+        <img src="img/logo.svg" alt="" width="36" height="36" class="h-9 w-9 shrink-0">
+        Krystian Łyżwiński
+      </p>
+
+      <p class="mt-3 max-w-xs text-sm text-mute">
+        Tworzenie nowoczesnych stron internetowych i rozwiązań webowych dla firm oraz przedsiębiorców.
+      </p>
+    </div>
+
+    <nav class="text-sm" aria-label="Nawigacja w stopce">
+      <p class="font-semibold">Nawigacja</p>
+      <ul class="mt-3 space-y-2 text-mute">
+        <li><a href="index.html#o-mnie" class="hover:text-ink">O mnie</a></li>
+        <li><a href="index.html#uslugi" class="hover:text-ink">Usługi</a></li>
+        <li><a href="technologie.html" class="hover:text-ink">Technologie</a></li>
+        <li><a href="wspolpraca.html" class="hover:text-ink">Współpraca</a></li>
+        <li><a href="wspolpraca.html#faq" class="hover:text-ink">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="text-sm">
+      <p class="font-semibold">Kontakt i social media</p>
+      <ul class="mt-3 space-y-2 text-mute">
+        <li><a href="index.html#kontakt" class="hover:text-ink">Formularz kontaktowy</a></li>
+        <li>Kraków</li>
+        <li class="flex gap-3">
+          <a href="#" class="hover:text-ink">GitHub</a>
+          <a href="#" class="hover:text-ink">LinkedIn</a>
+          <a href="#" class="hover:text-ink">X</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-mute">
+      <p>© 2026 Krystian Łyżwiński. Wszelkie prawa zastrzeżone.</p>
+
+      <p class="flex gap-5">
+        <a href="polityka-prywatnosci.html" class="hover:text-ink" aria-current="page">Polityka prywatności</a>
+        <a href="#top" class="hover:text-ink">Wróć na górę</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -133,7 +133,12 @@ function initContactForm() {
     return PHONE_CHARS.test(value) && digits >= 9 && digits <= 15;
   };
 
-  const getValue = (fieldName) => form.elements[fieldName].value.trim();
+  // Checkbox: "tak", gdy zaznaczony, pusty tekst, gdy nie
+  const getValue = (fieldName) => {
+    const field = form.elements[fieldName];
+    if (field.type === "checkbox") return field.checked ? field.value : "";
+    return field.value.trim();
+  };
 
   // Reguły walidacji w kolejności pól w formularzu
   const RULES = [
@@ -141,6 +146,7 @@ function initContactForm() {
     { field: "email", isValid: (v) => EMAIL_PATTERN.test(v), message: "Podaj poprawny adres e-mail." },
     { field: "phone", isValid: isValidPhone, message: "Podaj poprawny numer telefonu (np. +48 600 000 000) lub zostaw pole puste." },
     { field: "message", isValid: (v) => v.length > 0, message: "Napisz kilka słów o projekcie." },
+    { field: "privacy", isValid: (v) => v.length > 0, message: "Potwierdź, że zapoznałeś(-aś) się z polityką prywatności." },
   ];
 
   const setInvalid = (fieldName, isInvalid) => {
@@ -157,7 +163,7 @@ function initContactForm() {
   // Po poprawieniu pola zdejmujemy z niego czerwone obramowanie
   form.addEventListener("input", (event) => {
     const rule = RULES.find((r) => r.field === event.target.name);
-    if (rule && rule.isValid(event.target.value.trim())) setInvalid(rule.field, false);
+    if (rule && rule.isValid(getValue(rule.field))) setInvalid(rule.field, false);
   });
 
   form.addEventListener("submit", async (event) => {
@@ -456,7 +462,31 @@ function initThemeToggle() {
     updateUi();
   });
 
+  // Reset z polityki prywatności ("Usuń zapisane ustawienia")
+  document.addEventListener("theme:reset", updateUi);
   updateUi();
+}
+
+// --------------------------------------------------------------------------
+// Polityka prywatności: usunięcie danych zapisanych w przeglądarce
+// --------------------------------------------------------------------------
+function initClearSiteData() {
+  const button = document.getElementById("clearSiteData");
+  const status = document.getElementById("clearSiteDataStatus");
+  if (!button || !status) return;
+
+  button.addEventListener("click", () => {
+    try {
+      localStorage.removeItem("theme");
+    } catch {
+      // brak dostępu do localStorage – i tak nic nie było zapisane
+    }
+    delete document.documentElement.dataset.theme;
+    document.dispatchEvent(new CustomEvent("theme:reset"));
+
+    status.style.color = "var(--brand)";
+    status.textContent = "Gotowe – zapisane ustawienia zostały usunięte.";
+  });
 }
 
 // --------------------------------------------------------------------------
@@ -472,3 +502,4 @@ initTyping();
 initStackPicker();
 initScrollTop();
 initThemeToggle();
+initClearSiteData();

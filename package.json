@@ -8,7 +8,7 @@
     "fonts": "node scripts/copy-fonts.js",
     "dev": "npm run fonts && concurrently \"npm:watch:tailwind\" \"npm:watch:sass\"",
     "build": "npm run fonts && tailwindcss -i ./src/input.css -o ./dist/output.css --minify && sass src/scss/main.scss dist/main.css --style=compressed",
-    "prepare:public": "node -e \"const fs=require('fs');fs.rmSync('public',{recursive:true,force:true});fs.mkdirSync('public');['index.html','technologie.html','wspolpraca.html','robots.txt','sitemap.xml','dist','js','img'].forEach(p=>fs.cpSync(p,'public/'+p,{recursive:true}))\"",
+    "prepare:public": "node -e \"const fs=require('fs');fs.rmSync('public',{recursive:true,force:true});fs.mkdirSync('public');['index.html','technologie.html','wspolpraca.html','polityka-prywatnosci.html','robots.txt','sitemap.xml','dist','js','img'].forEach(p=>fs.cpSync(p,'public/'+p,{recursive:true}))\"",
     "deploy": "npm run build && npm run prepare:public"
   },
   "keywords": [],

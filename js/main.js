@@ -490,6 +490,18 @@ function initClearSiteData() {
 }
 
 // --------------------------------------------------------------------------
+// Adres e-mail chroniony przed botami: w HTML jest "user [at] domena",
+// a klikalny link mailto: składamy dopiero w przeglądarce.
+// --------------------------------------------------------------------------
+function initEmailLinks() {
+  document.querySelectorAll(".js-email[data-user][data-domain]").forEach((link) => {
+    const address = `${link.dataset.user}@${link.dataset.domain}`;
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+  });
+}
+
+// --------------------------------------------------------------------------
 // Start
 // --------------------------------------------------------------------------
 initMobileMenu();
@@ -503,3 +515,4 @@ initStackPicker();
 initScrollTop();
 initThemeToggle();
 initClearSiteData();
+initEmailLinks();

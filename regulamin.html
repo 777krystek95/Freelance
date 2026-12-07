@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Regulamin strony – Krystian Łyżwiński</title>
+  <meta name="description" content="Zasady korzystania ze strony internetowej i formularza kontaktowego: usługi świadczone drogą elektroniczną, wymagania techniczne i reklamacje.">
+  <link rel="canonical" href="https://prismatic-hamster-c89df1.netlify.app/regulamin.html">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f1511">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Regulamin strony – Krystian Łyżwiński">
+  <meta property="og:description" content="Zasady korzystania ze strony internetowej i formularza kontaktowego: usługi świadczone drogą elektroniczną, wymagania techniczne i reklamacje.">
+  <meta property="og:url" content="https://prismatic-hamster-c89df1.netlify.app/regulamin.html">
+  <meta property="og:image" content="https://prismatic-hamster-c89df1.netlify.app/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Krystian Łyżwiński – nowoczesne strony internetowe dla firm">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://prismatic-hamster-c89df1.netlify.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Regulamin", "item": "https://prismatic-hamster-c89df1.netlify.app/regulamin.html" }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="dist/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="dist/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    // Przed wczytaniem CSS: klasa "js" i zapisany motyw (bez mignięcia złego koloru)
+    document.documentElement.classList.add("js");
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="dist/output.css">
+  <link rel="stylesheet" href="dist/main.css">
+</head>
+
+<body class="font-sans">
+
+<header class="header-in sticky top-0 z-40 border-b border-line bg-bg">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="index.html" class="flex items-center gap-2.5 whitespace-nowrap font-semibold">
+      <img src="img/logo.svg" alt="" width="36" height="36" class="h-9 w-9 shrink-0">
+      Krystian Łyżwiński
+    </a>
+
+    <nav class="hidden items-center gap-5 text-sm text-mute lg:flex xl:gap-7" aria-label="Główna nawigacja">
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#o-mnie"><svg class="icon fa-user text-xs" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#user"/></svg>O mnie</a>
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#uslugi"><svg class="icon fa-briefcase text-xs" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#briefcase"/></svg>Usługi</a>
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="technologie.html"><svg class="icon fa-code text-xs" width="1.25em" height="1em" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#code"/></svg>Technologie</a>
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="wspolpraca.html"><svg class="icon fa-handshake text-xs" width="1.25em" height="1em" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#handshake"/></svg>Współpraca</a>
+      <a class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="index.html#kontakt"><svg class="icon fa-envelope text-xs" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#envelope"/></svg>Kontakt</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="index.html#kontakt" class="btn-cta btn-cta--attention hidden rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brandInk items-center gap-2 whitespace-nowrap sm:inline-flex">
+        Rozpocznij projekt <svg class="icon fa-rocket" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#rocket"/></svg>
+      </a>
+
+      <button id="themeToggle" type="button" class="theme-toggle grid h-10 w-10 place-items-center rounded-lg border border-line" aria-label="Przełącz motyw">
+        <svg class="icon fa-moon theme-toggle__moon" width="0.75em" height="1em" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#moon"/></svg>
+        <svg class="icon fa-sun theme-toggle__sun" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#sun"/></svg>
+      </button>
+
+      <button id="menuBtn" class="burger-btn grid h-10 w-10 place-items-center rounded-lg border border-line lg:hidden" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileNav">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="navOverlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Menu mobilne" inert>
+    <a href="index.html" class="mobile-nav__brand">
+      <img src="img/logo.svg" alt="" width="36" height="36" class="h-9 w-9 shrink-0">
+      Krystian Łyżwiński
+    </a>
+
+    <ul class="mobile-nav__list">
+      <li><a class="mobile-nav__link" href="index.html#o-mnie"><svg class="icon fa-user" width="1.25em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#user"/></svg>O mnie</a></li>
+      <li><a class="mobile-nav__link" href="index.html#uslugi"><svg class="icon fa-briefcase" width="1.25em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#briefcase"/></svg>Usługi</a></li>
+      <li><a class="mobile-nav__link" href="technologie.html"><svg class="icon fa-code" width="1.25em" height="1em" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#code"/></svg>Technologie</a></li>
+      <li><a class="mobile-nav__link" href="wspolpraca.html"><svg class="icon fa-handshake" width="1.25em" height="1em" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#handshake"/></svg>Współpraca</a></li>
+      <li><a class="mobile-nav__link" href="index.html#kontakt"><svg class="icon fa-envelope" width="1.25em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#envelope"/></svg>Kontakt</a></li>
+    </ul>
+
+    <a href="index.html#kontakt" class="btn-cta mobile-nav__cta inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-brandInk">
+      Rozpocznij projekt <svg class="icon fa-rocket" width="1em" height="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icons.svg#rocket"/></svg>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- NAGŁÓWEK PODSTRONY -->
+<section class="border-b border-line bg-alt">
+  <div class="mx-auto max-w-6xl px-5 py-14 md:py-20">
+    <nav aria-label="Okruszki">
+      <ol class="flex items-center gap-2 text-sm text-mute">
+        <li><a href="index.html" class="hover:text-ink">Strona główna</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink">Regulamin</li>
+      </ol>
+    </nav>
+
+    <p class="eyebrow mt-8">Zasady</p>
+    <h1 class="mt-2 max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+      Regulamin strony internetowej.
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-mute">
+      Krótko i konkretnie: jakie usługi świadczy ta strona, co jest potrzebne, żeby z niej korzystać, i jak zgłosić problem.
+    </p>
+    <p class="mt-4 text-sm text-mute">Ostatnia aktualizacja: 7 grudnia 2026</p>
+  </div>
+</section>
+
+<section>
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[14rem_1fr]">
+
+    <!-- SPIS TREŚCI -->
+    <nav aria-label="Spis treści" class="text-sm lg:sticky lg:top-24 lg:self-start">
+      <p class="font-semibold">Spis treści</p>
+      <ol class="mt-3 space-y-2 text-mute">
+        <li><a href="#ogolne" class="hover:text-ink">§ 1. Postanowienia ogólne</a></li>
+        <li><a href="#uslugi" class="hover:text-ink">§ 2. Usługi na stronie</a></li>
+        <li><a href="#wymagania" class="hover:text-ink">§ 3. Wymagania techniczne</a></li>
+        <li><a href="#umowa" class="hover:text-ink">§ 4. Zawarcie i rozwiązanie umowy</a></li>
+        <li><a href="#zasady" class="hover:text-ink">§ 5. Zasady korzystania</a></li>
+        <li><a href="#reklamacje" class="hover:text-ink">§ 6. Reklamacje</a></li>
+        <li><a href="#dane" class="hover:text-ink">§ 7. Dane osobowe</a></li>
+        <li><a href="#koncowe" class="hover:text-ink">§ 8. Postanowienia końcowe</a></li>
+      </ol>
+    </nav>
+
+    <article class="legal max-w-3xl">
+      <h2 id="ogolne" style="margin-top:0">§ 1. Postanowienia ogólne</h2>
+      <ul>
+        <li>
+          Regulamin określa zasady korzystania ze strony internetowej dostępnej pod adresem
+          <a href="https://prismatic-hamster-c89df1.netlify.app/">prismatic-hamster-c89df1.netlify.app</a> (dalej: <strong>Strona</strong>).
+          Został przygotowany na podstawie ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną.
+        </li>
+        <li>
+          Usługi na Stronie świadczy <strong>Krystian Łyżwiński</strong>, osoba fizyczna prowadząca działalność nierejestrowaną
+          (art. 5 ust. 1 ustawy – Prawo przedsiębiorców), adres do doręczeń: <span class="todo">[adres do korespondencji]</span>,
+          e-mail: <a class="js-email" data-user="krystian.lyzwinski" data-domain="onet.pl">krystian.lyzwinski [at] onet.pl</a> (dalej: <strong>Usługodawca</strong>).
+        </li>
+        <li>Regulamin jest udostępniony bezpłatnie na Stronie w sposób, który pozwala go pobrać, zapisać i wydrukować.</li>
+        <li>Korzystając ze Strony, akceptujesz postanowienia Regulaminu.</li>
+      </ul>
+
+      <h2 id="uslugi">§ 2. Usługi świadczone na Stronie</h2>
+      <p>Usługodawca świadczy drogą elektroniczną następujące bezpłatne usługi:</p>
+      <ul>
+        <li><strong>udostępnianie treści Strony</strong> – informacji o ofercie, sposobie współpracy i stosowanych technologiach,</li>
+        <li><strong>formularz kontaktowy</strong> – umożliwia wysłanie wiadomości do Usługodawcy, np. z pytaniem o wycenę strony internetowej.</li>
+      </ul>
+      <p>
+        Treści na Stronie mają charakter informacyjny i nie stanowią oferty w rozumieniu art. 66 Kodeksu cywilnego.
+        Warunki ewentualnej współpracy (zakres, cena, termin) są ustalane indywidualnie i potwierdzane odrębną umową.
+      </p>
+
+      <h2 id="wymagania">§ 3. Wymagania techniczne</h2>
+      <p>Do korzystania ze Strony potrzebujesz:</p>
+      <ul>
+        <li>urządzenia z dostępem do internetu (komputera, tabletu lub telefonu),</li>
+        <li>aktualnej wersji popularnej przeglądarki internetowej, np. Chrome, Firefox, Safari, Edge lub Opera,</li>
+        <li>do wysłania formularza – aktywnego adresu e-mail, na który otrzymasz odpowiedź.</li>
+      </ul>
+      <p>Niektóre funkcje, np. przełącznik motywu i menu na telefonie, wymagają włączonej obsługi JavaScriptu w przeglądarce.</p>
+
+      <h2 id="umowa">§ 4. Zawarcie i rozwiązanie umowy</h2>
+      <ul>
+        <li>Umowa o udostępnianie treści Strony zostaje zawarta z chwilą wejścia na Stronę i rozwiązuje się z chwilą jej opuszczenia.</li>
+        <li>Umowa o korzystanie z formularza kontaktowego zostaje zawarta z chwilą rozpoczęcia jego wypełniania i rozwiązuje się z chwilą wysłania wiadomości albo zrezygnowania z jej wysłania.</li>
+        <li>Możesz w każdej chwili zrezygnować z korzystania ze Strony, opuszczając ją. Rezygnacja nie wymaga żadnych dodatkowych czynności.</li>
+      </ul>
+
+      <h2 id="zasady">§ 5. Zasady korzystania ze Strony</h2>
+      <ul>
+        <li>Zakazane jest przesyłanie przez formularz treści o charakterze bezprawnym, w tym obraźliwych, naruszających prawa innych osób lub zawierających złośliwe oprogramowanie.</li>
+        <li>W formularzu należy podawać dane prawdziwe i dotyczące siebie.</li>
+        <li>
+          Treści, układ graficzny i logo Strony są chronione prawem autorskim. Ich kopiowanie w całości lub w części do celów innych niż własny użytek osobisty
+          wymaga zgody Usługodawcy.
+        </li>
+      </ul>
+
+      <h2 id="reklamacje">§ 6. Reklamacje</h2>
+      <ul>
+        <li>Jeśli Strona lub formularz nie działają prawidłowo, możesz złożyć reklamację e-mailem na adres <a class="js-email" data-user="krystian.lyzwinski" data-domain="onet.pl">krystian.lyzwinski [at] onet.pl</a>.</li>
+        <li>Reklamacja powinna zawierać Twoje dane kontaktowe i opis problemu – najlepiej z informacją, na jakim urządzeniu i w jakiej przeglądarce wystąpił.</li>
+        <li>Usługodawca rozpatruje reklamację w ciągu <strong>14 dni</strong> od jej otrzymania i odpowiada na adres e-mail, z którego została wysłana.</li>
+      </ul>
+
+      <h2 id="dane">§ 7. Dane osobowe i pliki cookies</h2>
+      <p>
+        Zasady przetwarzania danych osobowych, w tym danych podanych w formularzu kontaktowym, oraz informacje o plikach cookies opisuje
+        <a href="polityka-prywatnosci.html">Polityka prywatności</a>.
+      </p>
+
+      <h2 id="koncowe">§ 8. Postanowienia końcowe</h2>
+      <ul>
+        <li>
+          Usługodawca może zmienić Regulamin z ważnych przyczyn, np. zmiany przepisów lub zakresu usług na Stronie. Zmiany obowiązują od dnia
+          opublikowania nowej wersji na Stronie i nie dotyczą wiadomości wysłanych wcześniej.
+        </li>
+        <li>W sprawach nieuregulowanych w Regulaminie zastosowanie mają przepisy prawa polskiego, w szczególności Kodeksu cywilnego i ustawy o świadczeniu usług drogą elektroniczną.</li>
+        <li>
+          Postanowienia Regulaminu nie ograniczają praw, które przysługują konsumentom na podstawie bezwzględnie obowiązujących przepisów.
+          Konsument może skorzystać z pozasądowych sposobów rozpatrywania sporów, np. z pomocy miejskiego lub powiatowego rzecznika konsumentów.
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- STOPKA -->
+<footer class="border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <p class="flex items-center gap-2.5 font-semibold">
+        <img src="img/logo.svg" alt="" width="36" height="36" class="h-9 w-9 shrink-0">
+        Krystian Łyżwiński
+      </p>
+
+      <p class="mt-3 max-w-xs text-sm text-mute">
+        Tworzenie nowoczesnych stron internetowych i rozwiązań webowych dla firm oraz przedsiębiorców.
+      </p>
+    </div>
+
+    <nav class="text-sm" aria-label="Nawigacja w stopce">
+      <p class="font-semibold">Nawigacja</p>
+      <ul class="mt-3 space-y-2 text-mute">
+        <li><a href="index.html#o-mnie" class="hover:text-ink">O mnie</a></li>
+        <li><a href="index.html#uslugi" class="hover:text-ink">Usługi</a></li>
+        <li><a href="technologie.html" class="hover:text-ink">Technologie</a></li>
+        <li><a href="wspolpraca.html" class="hover:text-ink">Współpraca</a></li>
+        <li><a href="wspolpraca.html#faq" class="hover:text-ink">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="text-sm">
+      <p class="font-semibold">Kontakt</p>
+      <ul class="mt-3 space-y-2 text-mute">
+        <li><a href="index.html#kontakt" class="hover:text-ink">Formularz kontaktowy</a></li>
+        <li><a class="js-email hover:text-ink" data-user="krystian.lyzwinski" data-domain="onet.pl">krystian.lyzwinski [at] onet.pl</a></li>
+        <li>Kraków</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-mute">
+      <p>© 2026 Krystian Łyżwiński. Wszelkie prawa zastrzeżone.</p>
+
+      <p class="flex gap-5">
+        <a href="polityka-prywatnosci.html" class="hover:text-ink">Polityka prywatności</a>
+        <a href="regulamin.html" class="hover:text-ink" aria-current="page">Regulamin</a>
+        <a href="#top" class="hover:text-ink">Wróć na górę</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

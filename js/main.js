@@ -224,68 +224,135 @@ function initCodeRain() {
   const BACKGROUND = "#06110a";
   const FADE = "rgba(6, 17, 10, 0.12)";
 
+  const FRAME_MS = 1000 / 24; // ok. 24 klatki/s – efektowi wystarczy, a to 2,5x mniej pracy niż 60 kl./s
+
   let drops = [];
+  let width = 0;
+  let height = 0;
   let frameId = null;
+  let lastFrame = 0;
+  let isVisible = true;
+  let isReady = false; // animacja rusza dopiero po wczytaniu strony
 
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const { clientWidth: width, clientHeight: height } = canvas;
+  // Rozmiar czytamy tylko tutaj (nie w każdej klatce) – bez wymuszania przeliczeń układu.
+  // Rozdzielczość 1:1 zamiast pełnej gęstości ekranu: dla rozmytego tła różnicy nie widać,
+  // a na telefonie to 3–4x mniej pikseli do zamalowania w każdej klatce.
+  const resize = (newWidth, newHeight) => {
+    width = Math.round(newWidth);
+    height = Math.round(newHeight);
+    if (!width || !height) return;
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.width = width;
+    canvas.height = height;
     ctx.fillStyle = BACKGROUND;
-    ctx.fillRect(0, 0, width, height);
-
-    drops = Array.from({ length: Math.ceil(width / FONT_SIZE) }, () => Math.random() * -40);
-  };
-
-  const draw = () => {
-    const { clientWidth: width, clientHeight: height } = canvas;
-
-    ctx.fillStyle = FADE;
     ctx.fillRect(0, 0, width, height);
     ctx.font = `${FONT_SIZE}px "JetBrains Mono", monospace`;
 
-    drops.forEach((y, column) => {
-      const char = CHARS[Math.floor(Math.random() * CHARS.length)];
+    // Krople rozłożone na całą wysokość – już pierwsza klatka wygląda jak "deszcz w trakcie"
+    const rows = height / FONT_SIZE;
+    drops = Array.from({ length: Math.ceil(width / FONT_SIZE) }, () => Math.random() * (rows + 10) - 10);
+  };
+
+  const draw = () => {
+    ctx.fillStyle = FADE;
+    ctx.fillRect(0, 0, width, height);
+
+    for (let column = 0; column < drops.length; column++) {
+      const y = drops[column];
       ctx.fillStyle = Math.random() > 0.975 ? "#d9ffe6" : "#22c55e";
-      ctx.fillText(char, column * FONT_SIZE, y * FONT_SIZE);
-
+      ctx.fillText(CHARS[(Math.random() * CHARS.length) | 0], column * FONT_SIZE, y * FONT_SIZE);
       drops[column] = y * FONT_SIZE > height && Math.random() > 0.975 ? 0 : y + 0.5;
-    });
+    }
   };
 
-  const loop = () => {
-    draw();
+  const loop = (time) => {
     frameId = requestAnimationFrame(loop);
-  };
-  const start = () => {
-    if (frameId === null && !prefersReducedMotion) loop();
-  };
-  const stop = () => {
-    if (frameId === null) return;
-    cancelAnimationFrame(frameId);
-    frameId = null;
+    if (time - lastFrame < FRAME_MS) return;
+    lastFrame = time;
+    draw();
   };
 
-  resize();
-  window.addEventListener("resize", resize);
+  const update = () => {
+    const shouldRun = isReady && isVisible && !document.hidden;
+    if (shouldRun && frameId === null) {
+      frameId = requestAnimationFrame(loop);
+    } else if (!shouldRun && frameId !== null) {
+      cancelAnimationFrame(frameId);
+      frameId = null;
+    }
+  };
 
-  // Przy ograniczonym ruchu rysujemy jeden statyczny obraz
-  if (prefersReducedMotion) {
-    for (let i = 0; i < 120; i++) draw();
-    return;
+  // Nieruchomy "deszcz" w jednym przejściu: tło raz + krótki, zanikający ślad znaków w każdej kolumnie.
+  // (Zamiast wielu pełnych klatek – zamalowanie całego canvasa to najdroższa część rysowania.)
+  const TRAIL = 14;
+  const drawStatic = () => {
+    ctx.fillStyle = BACKGROUND;
+    ctx.fillRect(0, 0, width, height);
+    for (let column = 0; column < drops.length; column++) {
+      const head = drops[column];
+      for (let k = 0; k < TRAIL; k++) {
+        const y = head - k;
+        if (y < 0) break;
+        ctx.globalAlpha = k === 0 ? 1 : 0.8 * (1 - k / TRAIL);
+        ctx.fillStyle = k === 0 && Math.random() > 0.7 ? "#d9ffe6" : "#22c55e";
+        ctx.fillText(CHARS[(Math.random() * CHARS.length) | 0], column * FONT_SIZE, y * FONT_SIZE);
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  // Rozmiar canvasa podaje ResizeObserver – już po naturalnym przeliczeniu układu strony,
+  // więc skrypt nie wymusza dodatkowego przeliczenia całej strony przy starcie.
+  // Reaguje tylko na faktyczną zmianę rozmiaru (nie na chowanie paska adresu na telefonie).
+  // Sam canvas (pamięć + zamalowanie tła) przygotowujemy dopiero po wczytaniu strony ("arm") –
+  // do tego czasu widać ciemne tło sekcji hero, które ma ten sam kolor.
+  let armed = false;
+  let pendingSize = null;
+  const handleSize = (w, h) => {
+    if (Math.round(w) === width && Math.round(h) === height) return;
+    resize(w, h);
+  };
+  const onResize = (w, h) => (armed ? handleSize(w, h) : (pendingSize = [w, h]));
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(([entry]) => onResize(entry.contentRect.width, entry.contentRect.height)).observe(canvas);
+  }
+  const arm = () => {
+    armed = true;
+    if (pendingSize) {
+      handleSize(...pendingSize);
+    } else {
+      const rect = canvas.getBoundingClientRect(); // po wczytaniu strony układ jest już policzony
+      handleSize(rect.width, rect.height);
+    }
+  };
+
+  // Cała praca z canvasem (pamięć, rysowanie) rusza dopiero przy pierwszym ruchu użytkownika:
+  // ruch myszą, przewinięcie, dotyk lub klawisz. Do tego czasu widać ciemne tło sekcji hero.
+  // Dzięki temu wczytywanie strony nie konkuruje z ozdobnym efektem, a bezczynny telefon nie zużywa baterii.
+  const INTERACTIONS = ["pointermove", "pointerdown", "scroll", "keydown", "touchstart", "wheel"];
+
+  const begin = () => {
+    INTERACTIONS.forEach((type) => window.removeEventListener(type, begin));
+    arm();
+    drawStatic();
+    // Przy ograniczonym ruchu zostaje sam nieruchomy obraz
+    if (prefersReducedMotion) return;
+    isReady = true;
+    update();
+  };
+
+  // Animuj tylko, gdy hero jest widoczne i karta jest aktywna (oszczędza baterię)
+  if (!prefersReducedMotion) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        isVisible = entry.isIntersecting;
+        update();
+      }).observe(canvas);
+    }
+    document.addEventListener("visibilitychange", update);
   }
 
-  // Animuj tylko, gdy hero jest widoczne (oszczędza baterię)
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      entry.isIntersecting ? start() : stop();
-    }).observe(canvas);
-  } else {
-    start();
-  }
+  INTERACTIONS.forEach((type) => window.addEventListener(type, begin, { once: true, passive: true }));
 }
 
 // --------------------------------------------------------------------------
@@ -420,7 +487,7 @@ function initScrollTop() {
     },
     { passive: true }
   );
-  update();
+  requestAnimationFrame(update); // pierwsze sprawdzenie w następnej klatce – bez wymuszania przeliczenia układu przy starcie
 }
 
 // --------------------------------------------------------------------------

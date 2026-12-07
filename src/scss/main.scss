@@ -141,6 +141,13 @@ body {
   fill: currentColor;
 }
 
+// Pełne menu przy 1024–1279 px: bez ikon, żeby 6 pozycji zmieściło się z zapasem
+@media (max-width: 1279px) {
+  nav[aria-label="Główna nawigacja"] .icon {
+    display: none;
+  }
+}
+
 // ---------- Przyciski CTA ----------
 // .btn-cta   – główny, zielony przycisk (Rozpocznij projekt, Wyślij zapytanie…)
 // .btn-ghost – drugorzędny przycisk z obramowaniem (Zobacz, jak pracuję…)

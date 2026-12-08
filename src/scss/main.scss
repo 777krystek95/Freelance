@@ -32,19 +32,22 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
   --line: #cbd8ce;
   --brand: #14532d;
   --brand-ink: #fff;
+  --heading: #14532d; // nagłówki sekcji (h2) – kontrast 8,4:1
   --danger: #b42318;
   --soft: #e3efe6;
 }
 
+// Kontrasty na tle --bg (WCAG, min. 4,5:1): ink 17,3 · mute 11,6 · heading 8,1 · brand 8,1
 @mixin dark {
   --bg: #0f1511;
   --alt: #141b16;
   --card: #19221c;
-  --ink: #e8efe9;
-  --mute: #9aa89d;
+  --ink: #f4f8f5;
+  --mute: #c5cfc7; // tekst opisów – wyraźnie jaśniejszy niż wcześniej (#9aa89d, 7,5:1)
   --line: #27322b;
-  --brand: #19ab4f;
+  --brand: #22c55e;
   --brand-ink: #052e16;
+  --heading: #39c36d; // nagłówki sekcji (h2) – stonowana zieleń, wciąż AAA (min. 7:1) na każdym tle
   --danger: #f97066; // jaśniejsza czerwień, czytelna na ciemnym tle
   --soft: #1c2c21;
 }
@@ -122,6 +125,11 @@ body {
   color: var(--ink);
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+// Nagłówki sekcji na zielono, tekst w jasnych odcieniach – lepszy kontrast i czytelna hierarchia
+h2 {
+  color: var(--heading);
 }
 
 :focus-visible {
@@ -324,7 +332,7 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: var(--brand);
+  color: var(--mute);
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -338,7 +346,7 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     width: 1.75rem;
     height: 2px;
     border-radius: 2px;
-    background: currentColor;
+    background: var(--brand);
   }
 
   &.text-center {
@@ -664,7 +672,7 @@ $drawer-speed: 0.45s;
 
   h2 {
     margin: 2.75rem 0 0.75rem;
-    color: var(--ink);
+    color: var(--heading);
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.01em;

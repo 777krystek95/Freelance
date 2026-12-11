@@ -31,3 +31,16 @@
   for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# Nagłówki bezpieczeństwa dla wszystkich stron (dobre praktyki, wpływają też na wynik Lighthouse).
+# - nosniff: przeglądarka nie zgaduje typu pliku
+# - Referrer-Policy: inne strony widzą tylko domenę, z której przyszedł użytkownik
+# - X-Frame-Options: strony nie da się osadzić w ramce na cudzej witrynie (ochrona przed clickjackingiem)
+# - Permissions-Policy: strona nie prosi o kamerę, mikrofon ani lokalizację
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

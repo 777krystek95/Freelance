@@ -149,7 +149,7 @@ h2 {
   fill: currentColor;
 }
 
-// Pełne menu przy 1024–1279 px: bez ikon, żeby 6 pozycji zmieściło się z zapasem
+// Pełne menu przy 1024–1279 px: bez ikon, żeby wszystkie pozycje zmieściły się z zapasem
 @media (max-width: 1279px) {
   nav[aria-label="Główna nawigacja"] .icon {
     display: none;
@@ -449,7 +449,6 @@ $drawer-speed: 0.45s;
     }
   }
 
-  // CTA na dole panelu – w zasięgu kciuka
   // Miejsce na logo na górze panelu
   .mobile-nav__brand {
     display: flex;
@@ -636,6 +635,15 @@ $drawer-speed: 0.45s;
   border-color: var(--danger);
 }
 
+// Komunikat pod formularzem / przyciskiem (klasę .is-error dodaje JS)
+.form-status {
+  color: var(--brand);
+
+  &.is-error {
+    color: var(--danger);
+  }
+}
+
 // Checkbox potwierdzenia (polityka prywatności)
 .form-consent {
   display: flex;
@@ -686,9 +694,14 @@ $drawer-speed: 0.45s;
     font-weight: 600;
   }
 
-  p,
-  ul {
+  // Tylko bezpośrednie dzieci – ramki z własnym układem (np. przycisk w polityce) zostają nietknięte
+  > p,
+  > ul {
     margin-top: 0.75rem;
+  }
+
+  > :first-child {
+    margin-top: 0;
   }
 
   ul {
@@ -726,20 +739,6 @@ $drawer-speed: 0.45s;
     background: color-mix(in srgb, #f59e0b 25%, transparent);
     color: var(--ink);
     font-weight: 600;
-  }
-}
-
-// ---------- Pasek postępu (karta audytu) ----------
-.bar {
-  height: 6px;
-  border-radius: 9px;
-  background: var(--line);
-  overflow: hidden;
-
-  i {
-    display: block;
-    height: 100%;
-    background: var(--brand);
   }
 }
 
@@ -805,21 +804,11 @@ main {
   overflow-x: clip;
 }
 
-
-
-
-
-
-
-
-
-// ---------- Hero z wideo ----------
-.hero-video {
-  opacity: 0;
-  transition: opacity 1s ease;
-
-  &.is-ready {
-    opacity: 1;
+// Karty usług: na telefonach (1 kolumna) wszystkie wjeżdżają od dołu
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .js article[data-anim="left"]:not(.is-visible),
+  .js article[data-anim="right"]:not(.is-visible) {
+    transform: translateY(var(--shift-y));
   }
 }
 
@@ -840,8 +829,6 @@ main {
   }
 }
 
-
-
 // ---------- Przycisk "do góry" (tylko telefony) ----------
 .scroll-top {
   display: none;
@@ -851,17 +838,17 @@ main {
   .scroll-top {
     position: fixed;
     bottom: 4.5rem; // nad plakietką Netlify (64 px) z odstępem 8 px
-    right: .6rem; // wyrównany z przyciskiem menu (px-5)
+    right: 0.6rem;
     z-index: 30; // pod headerem (z-40), więc otwarte menu go zakrywa
     display: grid;
     place-items: center;
-    width: 2.8rem;
+    width: 2.8rem; // ok. 45 px – wygodny cel dotyku (min. 44 px)
     height: 2.8rem;
     border: 1px solid var(--line);
     border-radius: 30%;
     background: var(--brand);
     color: var(--brand-ink);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
@@ -877,12 +864,6 @@ main {
     &:active {
       transform: scale(0.94);
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-top {
-    transition: none;
   }
 }
 
@@ -902,52 +883,28 @@ main {
   animation: panel-in 0.35s ease-out;
 }
 
+// ---------- Ograniczony ruch ----------
+// Osoby z włączoną opcją "ogranicz ruch" dostają treść od razu, bez animacji i przejść.
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .header-in,
+  .caret,
   .stack-panel:not([hidden]) {
     animation: none;
   }
-}
 
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  .caret {
-    animation: none;
-  }
-}
-
-
-
-// Osoby z włączoną opcją "ogranicz ruch" nie dostają animacji
-@media (prefers-reduced-motion: reduce) {
-  .header-in {
-    animation: none;
-  }
   .js [data-anim] {
     opacity: 1;
     transform: none;
     transition: none;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .faq-panel,
-  .faq-icon {
+  .faq-icon,
+  .scroll-top {
     transition: none;
-  }
-}
-
-
-
-
-// Karty usług: na telefonach (1 kolumna) wszystkie wjeżdżają od dołu
-@media (max-width: 639px) {
-  .js article[data-anim="left"]:not(.is-visible),
-  .js article[data-anim="right"]:not(.is-visible) {
-    transform: translateY(var(--shift-y));
   }
 }

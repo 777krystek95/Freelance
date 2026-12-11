@@ -1,5 +1,7 @@
 // ==========================================================================
-// Lindner Studio – główny skrypt
+// Krystian Łyżwiński – główny skrypt strony
+// Wczytywany jako moduł ES (<script type="module">): działa w trybie ścisłym,
+// nie zaśmieca zakresu globalnego i uruchamia się po wczytaniu całego HTML.
 // ==========================================================================
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,7 +124,7 @@ function initContactForm() {
   const PHONE_CHARS = /^\+?[\d\s()-]+$/;
 
   const showStatus = (message, isError) => {
-    status.style.color = isError ? "var(--danger)" : "var(--brand)";
+    status.classList.toggle("is-error", isError);
     status.textContent = message;
   };
 
@@ -201,7 +203,7 @@ function initContactForm() {
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-      showStatus("Dziękuję! Odpowiem w ciągu jednego dnia roboczego.", false);
+      showStatus("Dziękuję! Odpowiem w ciągu 12 godzin.", false);
       form.reset();
     } catch {
       showStatus("Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.", true);
@@ -356,26 +358,6 @@ function initCodeRain() {
 }
 
 // --------------------------------------------------------------------------
-// Hero: wideo w tle
-// --------------------------------------------------------------------------
-function initHeroVideo() {
-  const video = document.getElementById("heroVideo");
-  if (!video) return;
-
-  const reveal = () => {
-    video.classList.add("is-ready");
-    if (prefersReducedMotion) video.pause();
-  };
-
-  // Jeśli plik nie istnieje, "canplay" nie wystąpi i zostaje deszcz kodu
-  if (video.readyState >= 3) {
-    reveal();
-  } else {
-    video.addEventListener("canplay", reveal, { once: true });
-  }
-}
-
-// --------------------------------------------------------------------------
 // Hero: efekt pisania w terminalu
 // --------------------------------------------------------------------------
 function initTyping() {
@@ -398,6 +380,12 @@ function initTyping() {
   let isDeleting = false;
 
   const tick = () => {
+    // Na nieaktywnej karcie nie piszemy – wracamy, gdy użytkownik do niej wróci
+    if (document.hidden) {
+      document.addEventListener("visibilitychange", tick, { once: true });
+      return;
+    }
+
     const line = LINES[lineIndex];
     charCount += isDeleting ? -1 : 1;
     target.textContent = line.slice(0, charCount);
@@ -439,12 +427,17 @@ function initStackPicker() {
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => select(tab));
 
-    // Strzałki przełączają zakładki (wzorzec dostępności dla tablist)
+    // Strzałki, Home i End przełączają zakładki (wzorzec dostępności dla tablist)
     tab.addEventListener("keydown", (event) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (!step) return;
+      const targets = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      if (!(event.key in targets)) return;
       event.preventDefault();
-      const next = tabs[(index + step + tabs.length) % tabs.length];
+      const next = tabs[targets[event.key]];
       select(next);
       next.focus();
     });
@@ -551,7 +544,6 @@ function initClearSiteData() {
     delete document.documentElement.dataset.theme;
     document.dispatchEvent(new CustomEvent("theme:reset"));
 
-    status.style.color = "var(--brand)";
     status.textContent = "Gotowe – zapisane ustawienia zostały usunięte.";
   });
 }
@@ -576,7 +568,6 @@ initScrollAnimations();
 initFaq();
 initContactForm();
 initCodeRain();
-initHeroVideo();
 initTyping();
 initStackPicker();
 initScrollTop();

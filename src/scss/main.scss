@@ -828,7 +828,7 @@ main {
 @media (max-width: 767px) {
   .scroll-top {
     position: fixed;
-    bottom: 4.5rem; // nad plakietką Netlify (64 px) z odstępem 8 px
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); // nad paskiem gestów na iPhonie
     right: 0.6rem;
     z-index: 30; // pod headerem (z-40), więc otwarte menu go zakrywa
     display: grid;

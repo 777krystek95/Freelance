@@ -1,0 +1,65 @@
+# ==========================================================================
+# Konfiguracja serwera (Hostinger – LiteSpeed/Apache)
+# Odpowiednik dawnego netlify.toml: przekierowania, strona 404, nagłówki, cache.
+# ==========================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ---------- Przekierowania ----------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS i adres bez "www" – jedna wersja strony dla Google
+  # (sprawdzamy też X-Forwarded-Proto, żeby nie zapętlić przekierowania za serwerem pośredniczącym)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://klyzwinski.pl%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^www\.klyzwinski\.pl$ [NC]
+  RewriteRule ^ https://klyzwinski.pl%{REQUEST_URI} [L,R=301]
+
+  # /index.html -> / (zgodnie z adresem kanonicznym)
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+  RewriteRule ^index\.html$ / [L,R=301]
+</IfModule>
+
+# ---------- Strona 404 ----------
+ErrorDocument 404 /404.html
+
+# ---------- Nagłówki bezpieczeństwa ----------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+
+  # ---------- Pamięć podręczna przeglądarki ----------
+  # Fonty nigdy się nie zmieniają pod tą samą nazwą – rok
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Obrazki – tydzień
+  <FilesMatch "\.(png|jpe?g|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+  </FilesMatch>
+  # CSS i JS mają stałe nazwy plików – godzina
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+  </FilesMatch>
+  # Strony HTML – zawsze sprawdzaj, czy jest nowa wersja
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# ---------- Kompresja (jeśli serwer jej nie włącza sam) ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ---------- Typy plików ----------
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType application/javascript .js

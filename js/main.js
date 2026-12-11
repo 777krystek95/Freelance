@@ -194,23 +194,35 @@ function initContactForm() {
     submitButton.disabled = true;
     showStatus("Wysyłanie…", false);
 
+    const SEND_ERROR = "Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.";
+
     try {
-      const response = await fetch("/", {
+      // Skrypt PHP (kontakt.php) wysyła e-mail i odpowiada JSON-em: { ok, message }
+      const response = await fetch(form.action, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(data).toString(),
+        headers: { Accept: "application/json" },
+        body: data,
       });
+      const result = await response.json().catch(() => ({}));
 
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-      showStatus("Dziękuję! Odpowiem w ciągu 12 godzin.", false);
-      form.reset();
+      if (response.ok && result.ok) {
+        showStatus(result.message, false);
+        form.reset();
+      } else {
+        // Komunikat z serwera (np. błąd walidacji) albo ogólny
+        showStatus(result.message || SEND_ERROR, true);
+      }
     } catch {
-      showStatus("Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.", true);
+      showStatus(SEND_ERROR, true); // brak połączenia z serwerem
     } finally {
       submitButton.disabled = false;
     }
   });
+
+  // Wysyłka bez JavaScriptu: skrypt PHP wraca na stronę z ?kontakt=wyslano lub ?kontakt=blad
+  const result = new URLSearchParams(window.location.search).get("kontakt");
+  if (result === "wyslano") showStatus("Dziękuję! Odpowiem w ciągu 12 godzin.", false);
+  if (result === "blad") showStatus("Nie udało się wysłać wiadomości. Sprawdź pola formularza i spróbuj ponownie.", true);
 }
 
 // --------------------------------------------------------------------------

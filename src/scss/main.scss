@@ -731,15 +731,6 @@ $drawer-speed: 0.45s;
     color: var(--ink);
     font-size: 0.9em;
   }
-
-  // Miejsca do uzupełnienia przez właściciela strony
-  .todo {
-    padding: 0.05em 0.35em;
-    border-radius: 0.3em;
-    background: color-mix(in srgb, #f59e0b 25%, transparent);
-    color: var(--ink);
-    font-weight: 600;
-  }
 }
 
 // ---------- FAQ (akordeon) ----------

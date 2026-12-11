@@ -850,13 +850,13 @@ main {
 @media (max-width: 767px) {
   .scroll-top {
     position: fixed;
-    bottom: 3.25rem;
+    bottom: 4.5rem; // nad plakietką Netlify (64 px) z odstępem 8 px
     right: .6rem; // wyrównany z przyciskiem menu (px-5)
     z-index: 30; // pod headerem (z-40), więc otwarte menu go zakrywa
     display: grid;
     place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 2.8rem;
+    height: 2.8rem;
     border: 1px solid var(--line);
     border-radius: 30%;
     background: var(--brand);

@@ -491,14 +491,14 @@ $drawer-speed: 0.45s;
       transition: opacity 0.4s ease, transform 0.5s $ease-out;
     }
 
-    @for $i from 1 through 6 {
+    @for $i from 1 through 7 {
       .mobile-nav__list li:nth-child(#{$i}) {
         transition-delay: 0.1s + $i * 0.05s;
       }
     }
 
     .mobile-nav__cta {
-      transition-delay: 0.45s;
+      transition-delay: 0.5s;
     }
   }
 

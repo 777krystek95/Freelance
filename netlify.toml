@@ -9,6 +9,11 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+[[headers]]
+  for = "/portfolio/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Logo i ikony zmieniają się rzadko – tydzień, potem przeglądarka sprawdzi nową wersję.
 [[headers]]
   for = "/img/*"

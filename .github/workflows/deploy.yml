@@ -1,7 +1,11 @@
 # Automatyczne wdrażanie strony klyzwinski.pl na Hostinger.
 # Po każdym "git push" na gałąź main GitHub:
 #   1. buduje stronę (npm run deploy -> folder public/),
-#   2. wysyła zawartość public/ przez FTP do public_html na Hostingerze.
+#   2. wysyła zawartość public/ przez FTP do folderu strony na Hostingerze.
+#
+# Uwaga: konto FTP startuje w katalogu głównym konta, a strona jest serwowana
+# z /domains/klyzwinski.pl/public_html – stąd pełna ścieżka w server-dir.
+# (Sam "public_html/" trafiałby do osobnego folderu, którego domena nie używa.)
 # Wysyłane są tylko zmienione pliki.
 #
 # Wymagane sekrety (GitHub -> Settings -> Secrets and variables -> Actions):
@@ -46,4 +50,4 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./public/
-          server-dir: public_html/
+          server-dir: /domains/klyzwinski.pl/public_html/

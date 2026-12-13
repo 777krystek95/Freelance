@@ -128,6 +128,23 @@ function initContactForm() {
     status.textContent = message;
   };
 
+  // Sukces: okno z potwierdzeniem (natywny <dialog> – Esc i przycisk "Zamknij" działają same).
+  // Gdyby przeglądarka nie obsługiwała <dialog>, zostaje komunikat pod formularzem.
+  const successDialog = document.getElementById("formSuccess");
+  const showSuccess = (message) => {
+    if (successDialog?.showModal) {
+      showStatus("", false);
+      successDialog.showModal();
+    } else {
+      showStatus(message, false);
+    }
+  };
+
+  // Kliknięcie w przyciemnione tło poza oknem też je zamyka
+  successDialog?.addEventListener("click", (event) => {
+    if (event.target === successDialog) successDialog.close();
+  });
+
   // Telefon jest opcjonalny: puste pole jest OK, wypełnione musi mieć 9–15 cyfr
   const isValidPhone = (value) => {
     if (!value) return true;
@@ -206,8 +223,8 @@ function initContactForm() {
       const result = await response.json().catch(() => ({}));
 
       if (response.ok && result.ok) {
-        showStatus(result.message, false);
         form.reset();
+        showSuccess(result.message);
       } else {
         // Komunikat z serwera (np. błąd walidacji) albo ogólny
         showStatus(result.message || SEND_ERROR, true);
@@ -221,8 +238,10 @@ function initContactForm() {
 
   // Wysyłka bez JavaScriptu: skrypt PHP wraca na stronę z ?kontakt=wyslano lub ?kontakt=blad
   const result = new URLSearchParams(window.location.search).get("kontakt");
-  if (result === "wyslano") showStatus("Dziękuję! Odpowiem w ciągu 12 godzin.", false);
+  if (result === "wyslano") showSuccess("Dziękuję! Odpowiem w ciągu 12 godzin.");
   if (result === "blad") showStatus("Nie udało się wysłać wiadomości. Sprawdź pola formularza i spróbuj ponownie.", true);
+  // Usuń ?kontakt=… z adresu, żeby odświeżenie strony nie pokazało komunikatu ponownie
+  if (result) history.replaceState(null, "", window.location.pathname + window.location.hash);
 }
 
 // --------------------------------------------------------------------------

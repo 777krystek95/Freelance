@@ -635,6 +635,44 @@ $drawer-speed: 0.45s;
   border-color: var(--danger);
 }
 
+// Okno z potwierdzeniem wysłania (natywny <dialog>, otwierany przez JS)
+.success-dialog {
+  width: min(100% - 2.5rem, 26rem);
+  max-width: none;
+  margin: auto;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.55);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(3px);
+  }
+
+  &[open] {
+    animation: dialog-in 0.35s $ease-out;
+  }
+
+  &[open]::backdrop {
+    animation: backdrop-in 0.35s ease;
+  }
+}
+
+.success-dialog__icon {
+  background: color-mix(in srgb, var(--brand) 15%, transparent);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
 // Komunikat pod formularzem / przyciskiem (klasę .is-error dodaje JS)
 .form-status {
   color: var(--brand);
@@ -883,7 +921,9 @@ main {
 
   .header-in,
   .caret,
-  .stack-panel:not([hidden]) {
+  .stack-panel:not([hidden]),
+  .success-dialog[open],
+  .success-dialog[open]::backdrop {
     animation: none;
   }
 

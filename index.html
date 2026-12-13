@@ -405,6 +405,22 @@
   </div>
 </section>
 
+<!-- Okno z potwierdzeniem wysłania formularza (otwiera je JS) -->
+<dialog id="formSuccess" class="success-dialog rounded-2xl border border-line bg-card p-0 text-ink" aria-labelledby="formSuccessTitle" aria-describedby="formSuccessText">
+  <div class="p-7 text-center">
+    <span class="success-dialog__icon mx-auto grid h-14 w-14 place-items-center rounded-full text-brand" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </span>
+    <h2 id="formSuccessTitle" class="mt-4 text-xl font-bold">Wiadomość wysłana!</h2>
+    <p id="formSuccessText" class="mt-2 text-sm leading-relaxed text-mute">
+      Dziękuję za kontakt. Odpowiem w ciągu <strong class="font-semibold text-ink">12 godzin</strong> na adres e-mail podany w formularzu.
+    </p>
+    <form method="dialog" class="mt-6">
+      <button class="btn-cta inline-flex w-full items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brandInk" autofocus>Zamknij</button>
+    </form>
+  </div>
+</dialog>
+
 </main>
 
 <!-- STOPKA -->

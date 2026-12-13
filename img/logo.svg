@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="155 50 330 330" width="64" height="64" role="img" aria-label="KŁ">
+  <defs>
+    <linearGradient id="kl-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="155" y="50" width="330" height="330" rx="72" fill="#06110a"/>
+  <g fill="none" stroke="url(#kl-g)" stroke-width="30" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300 95 L218 143 V287 L300 335"/>
+    <path d="M340 95 L422 143 V287 L340 335"/>
+  </g>
+  <path fill="url(#kl-g)" d="M290.288 250.0 267.632 220.24V250.0H251.216V182.608H267.632V212.176L290.096 182.608H309.392L283.28 215.632L310.352 250.0ZM359.296 237.52V250.0H321.376V223.888L315.136 225.712V211.888L321.376 210.064V182.608H337.792V205.168L345.76 202.768V216.592L337.792 218.992V237.52Z"/>
+  <rect x="368.7" y="237" width="26" height="13" rx="2" fill="#4ade80"/>
+</svg>

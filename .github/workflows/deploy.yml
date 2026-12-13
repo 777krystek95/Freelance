@@ -1,17 +1,13 @@
-# Automatyczne wdrażanie strony klyzwinski.pl na Hostinger.
+# Automatyczne wdrażanie strony klyzwinski.pl na Hostinger (przez Git w hPanelu).
+#
 # Po każdym "git push" na gałąź main GitHub:
 #   1. buduje stronę (npm run deploy -> folder public/),
-#   2. wysyła zawartość public/ przez FTP do folderu strony na Hostingerze.
+#   2. zapisuje gotowe pliki z public/ na gałęzi "hostinger" (tylko zbudowana strona, bez kodu źródłowego),
+#   3. push na gałąź "hostinger" wywołuje webhook, a Hostinger pobiera ją do public_html strony.
 #
-# Uwaga: konto FTP startuje w katalogu głównym konta, a strona jest serwowana
-# z /domains/klyzwinski.pl/public_html – stąd pełna ścieżka w server-dir.
-# (Sam "public_html/" trafiałby do osobnego folderu, którego domena nie używa.)
-# Wysyłane są tylko zmienione pliki.
-#
-# Wymagane sekrety (GitHub -> Settings -> Secrets and variables -> Actions):
-#   FTP_SERVER    – adres serwera FTP z hPanelu (np. ftp.klyzwinski.pl albo IP)
-#   FTP_USERNAME  – nazwa użytkownika FTP z hPanelu
-#   FTP_PASSWORD  – hasło FTP
+# Gałąź "hostinger" jest generowana automatycznie – nie edytuj jej ręcznie.
+# Konfiguracja po stronie Hostingera: hPanel -> Zaawansowane -> GIT
+# (repozytorium tego projektu, gałąź "hostinger", automatyczne wdrażanie przez webhook).
 
 name: Wdrożenie na Hostinger
 
@@ -23,6 +19,9 @@ on:
 concurrency:
   group: deploy-hostinger
   cancel-in-progress: false
+
+permissions:
+  contents: write # potrzebne do zapisania gałęzi "hostinger"
 
 jobs:
   deploy:
@@ -43,11 +42,34 @@ jobs:
       - name: Zbuduj stronę (folder public/)
         run: npm run deploy
 
-      - name: Wyślij na Hostinger przez FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./public/
-          server-dir: /domains/klyzwinski.pl/public_html/
+      - name: Zapisz zbudowaną stronę na gałęzi hostinger
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir out && cd out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+
+          # Dopisujemy kolejny commit do istniejącej gałęzi (zwykły "git pull" po stronie Hostingera),
+          # a przy pierwszym wdrożeniu tworzymy ją od zera.
+          if git fetch -q --depth 1 origin hostinger; then
+            git checkout -q -b hostinger FETCH_HEAD
+          else
+            git checkout -q --orphan hostinger
+          fi
+
+          # Podmieniamy całą zawartość na świeżo zbudowaną stronę (razem z .htaccess)
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a ../public/. .
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Brak zmian w zbudowanej stronie – nic do wdrożenia."
+            exit 0
+          fi
+          git commit -q -m "Wdrożenie ${GITHUB_SHA::7}"
+          git push -q origin hostinger
+          echo "Gałąź hostinger zaktualizowana – Hostinger pobierze ją przez webhook."

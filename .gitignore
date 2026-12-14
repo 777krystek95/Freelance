@@ -14,3 +14,6 @@ public/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Hasło do skrzynki SMTP formularza – tylko na serwerze, nigdy w repozytorium
+kontakt-config.php

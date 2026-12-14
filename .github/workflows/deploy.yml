@@ -36,6 +36,9 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Sprawdź składnię PHP (formularz kontaktowy)
+        run: php -l kontakt.php
+
       - name: Zainstaluj zależności
         run: npm ci
 

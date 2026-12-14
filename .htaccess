@@ -6,6 +6,11 @@
 Options -Indexes
 DirectoryIndex index.html
 
+# Plik z hasłem SMTP formularza (jeśli leży obok kontakt.php) – niedostępny z przeglądarki
+<Files "kontakt-config.php">
+  Require all denied
+</Files>
+
 # ---------- Przekierowania ----------
 <IfModule mod_rewrite.c>
   RewriteEngine On

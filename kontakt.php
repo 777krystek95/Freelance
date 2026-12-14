@@ -1,6 +1,7 @@
 <?php
 /**
- * Formularz kontaktowy – wysyła wiadomość e-mailem (funkcja mail() na hostingu).
+ * Formularz kontaktowy – wysyła wiadomość e-mailem przez uwierzytelniony SMTP Hostingera
+ * (gdy na serwerze jest plik kontakt-config.php z hasłem), a zapasowo funkcją mail().
  *
  * - Zapytanie z JavaScriptu (nagłówek Accept: application/json) dostaje odpowiedź JSON.
  * - Bez JavaScriptu formularz wysyła się zwykłym POST-em, a skrypt przekierowuje
@@ -20,6 +21,82 @@ const SENDER    = 'formularz@klyzwinski.pl';      // nadawca – skrzynka w Twoj
 const SITE_NAME = 'klyzwinski.pl';
 const RATE_LIMIT  = 5;     // maks. liczba wiadomości z jednego IP…
 const RATE_WINDOW = 3600;  // …w tym czasie (sekundy)
+
+// ---------- Wysyłka przez SMTP ----------
+// Hasło do skrzynki NIE może być w repozytorium (jest publiczne). Leży w osobnym pliku
+// kontakt-config.php na serwerze – piętro nad public_html (bezpieczniej) albo obok tego skryptu:
+//   <?php return ['host' => 'smtp.hostinger.com', 'port' => 465,
+//                 'user' => 'formularz@klyzwinski.pl', 'pass' => 'HASŁO_SKRZYNKI'];
+function loadSmtpConfig(): ?array
+{
+    foreach ([dirname(__DIR__) . '/kontakt-config.php', __DIR__ . '/kontakt-config.php'] as $file) {
+        if (is_file($file) && is_readable($file)) {
+            $config = include $file;
+            if (is_array($config) && !empty($config['user']) && !empty($config['pass'])) {
+                return $config + ['host' => 'smtp.hostinger.com', 'port' => 465];
+            }
+        }
+    }
+    return null;
+}
+
+/**
+ * Minimalny klient SMTP (SSL na porcie 465, logowanie AUTH LOGIN).
+ * Zwraca true, gdy serwer przyjął wiadomość do wysłania.
+ */
+function smtpSend(array $config, string $from, string $to, array $headers, string $encodedBody): bool
+{
+    $socket = @stream_socket_client(
+        'ssl://' . $config['host'] . ':' . (int) $config['port'],
+        $errno,
+        $errstr,
+        15,
+        STREAM_CLIENT_CONNECT,
+        stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]])
+    );
+    if ($socket === false) {
+        error_log("Formularz SMTP: brak połączenia ($errno) $errstr");
+        return false;
+    }
+    stream_set_timeout($socket, 15);
+
+    // Odczyt odpowiedzi (także wielowierszowej, np. po EHLO) i sprawdzenie kodu
+    $expect = static function (array $codes) use ($socket): bool {
+        $response = '';
+        while (($line = fgets($socket, 515)) !== false) {
+            $response .= $line;
+            if (strlen($line) < 4 || $line[3] === ' ') {
+                break;
+            }
+        }
+        $ok = in_array((int) substr($response, 0, 3), $codes, true);
+        if (!$ok) {
+            error_log('Formularz SMTP: nieoczekiwana odpowiedź: ' . trim($response));
+        }
+        return $ok;
+    };
+    $send = static function (string $command) use ($socket): void {
+        fwrite($socket, $command . "\r\n");
+    };
+
+    $ok = $expect([220]);
+    if ($ok) { $send('EHLO ' . SITE_NAME);                 $ok = $expect([250]); }
+    if ($ok) { $send('AUTH LOGIN');                         $ok = $expect([334]); }
+    if ($ok) { $send(base64_encode($config['user']));       $ok = $expect([334]); }
+    if ($ok) { $send(base64_encode($config['pass']));       $ok = $expect([235]); }
+    if ($ok) { $send('MAIL FROM:<' . $from . '>');          $ok = $expect([250]); }
+    if ($ok) { $send('RCPT TO:<' . $to . '>');              $ok = $expect([250, 251]); }
+    if ($ok) { $send('DATA');                               $ok = $expect([354]); }
+    if ($ok) {
+        // Treść jest w base64, więc nie zawiera linii zaczynających się od kropki
+        fwrite($socket, implode("\r\n", $headers) . "\r\n\r\n" . $encodedBody . "\r\n.\r\n");
+        $ok = $expect([250]);
+    }
+    $send('QUIT');
+    fclose($socket);
+
+    return $ok;
+}
 
 // ---------- Odpowiedź ----------
 $wantsJson = strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
@@ -127,15 +204,32 @@ $body = implode("\n", [
     'Odpowiedz na tę wiadomość, aby napisać bezpośrednio do nadawcy.',
 ]);
 
-$headers = implode("\r\n", [
+// Nagłówki wspólne dla obu sposobów wysyłki. Date i Message-ID poprawiają ocenę przez filtry antyspamowe.
+$messageId = sprintf('<%s.%s@%s>', date('YmdHis'), bin2hex(random_bytes(8)), SITE_NAME);
+$headerLines = [
     'From: ' . $encode('Formularz ' . SITE_NAME) . ' <' . SENDER . '>',
     'Reply-To: ' . $encode($name) . ' <' . $email . '>',
+    'Date: ' . date('r'),
+    'Message-ID: ' . $messageId,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-]);
+    'Content-Transfer-Encoding: base64',
+];
+$encodedBody = chunk_split(base64_encode(str_replace("\n", "\r\n", $body)), 76, "\r\n");
 
-$sent = mail(RECIPIENT, $encode($subject), $body, $headers, '-f' . SENDER);
+$sent = false;
+$smtp = loadSmtpConfig();
+if ($smtp !== null) {
+    // Wysyłka przez uwierzytelniony SMTP Hostingera – wiadomość przechodzi SPF, DKIM i DMARC
+    $sent = smtpSend($smtp, SENDER, RECIPIENT, array_merge(
+        ['To: <' . RECIPIENT . '>', 'Subject: ' . $encode($subject)],
+        $headerLines
+    ), $encodedBody);
+}
+if (!$sent) {
+    // Zapasowo: funkcja mail() serwera (brak pliku z hasłem SMTP albo błąd SMTP) – częściej trafia do spamu
+    $sent = mail(RECIPIENT, $encode($subject), $encodedBody, implode("\r\n", $headerLines), '-f' . SENDER);
+}
 
 if (!$sent) {
     respond(false, 'Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.', 500);

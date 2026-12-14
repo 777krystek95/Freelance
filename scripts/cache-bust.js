@@ -1,6 +1,6 @@
 // Wersjonowanie plików CSS i JS w gotowej stronie (folder public/).
 //
-// Do adresów dist/output.css, dist/main.css i js/main.js w plikach HTML dopisuje
+// Do adresów dist/output.css, dist/main.css, js/main.js i img/icons.svg w plikach HTML dopisuje
 // ?v=<skrót treści pliku>, np. js/main.js?v=3f9a1c2b. Gdy plik się zmieni, zmienia się
 // też jego adres – przeglądarka od razu pobiera nową wersję zamiast tej z pamięci podręcznej.
 // Niezmienione pliki zachowują ten sam adres, więc mogą być trzymane w cache długo.
@@ -12,7 +12,9 @@ const path = require("path");
 const crypto = require("crypto");
 
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
-const ASSETS = ["dist/output.css", "dist/main.css", "js/main.js"];
+// icons.svg to plik z ikonami (<use href="img/icons.svg#nazwa">) – po dodaniu nowej ikony
+// też musi dostać nowy adres, inaczej przeglądarka pokaże starą wersję bez tej ikony.
+const ASSETS = ["dist/output.css", "dist/main.css", "js/main.js", "img/icons.svg"];
 
 const versions = Object.fromEntries(
   ASSETS.map((asset) => {
@@ -31,8 +33,8 @@ for (const file of htmlFiles) {
 
   for (const [asset, version] of Object.entries(versions)) {
     // Ścieżka względna ("dist/main.css") i bezwzględna ("/dist/main.css", strona 404)
-    const pattern = new RegExp(`((?:href|src)="/?${escapeRegExp(asset)})(?:\\?v=[^"]*)?"`, "g");
-    html = html.replace(pattern, `$1?v=${version}"`);
+    const pattern = new RegExp(`((?:href|src)="/?${escapeRegExp(asset)})(?:\\?v=[^"#]*)?("|#)`, "g");
+    html = html.replace(pattern, `$1?v=${version}$2`);
   }
 
   fs.writeFileSync(fullPath, html);

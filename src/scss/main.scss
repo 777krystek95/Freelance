@@ -23,18 +23,23 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
 @include font("JetBrains Mono", "jetbrains-mono-latin-wght-normal", 100 800, $latin);
 
 // ---------- Tokeny kolorów ----------
+// Jasny motyw: tło lekko zielonkawe (nie czysta biel), karty jaśniejsze od tła,
+// zieleń wyraźniejsza niż wcześniej. Kontrast tekstu (WCAG) na --bg / --alt / --card / --soft:
+// ink 14,8 / 13,1 / 16,4 / 12,9 · mute 8,1 / 7,2 / 9,0 / 7,1 · brand 5,3 / 4,7 / 5,9 / 4,6 · heading 8,0 / 7,1 / 8,9 / 7,0
 @mixin light {
-  --bg: #f3f6f3;
-  --alt: #d5e3d8; // wyraźnie ciemniejsze, zielonkawe sekcje na zmianę z jasnymi
-  --card: #fff;
-  --ink: #16221b;
-  --mute: #4f5b50; // ciemniejszy, żeby był czytelny także na --alt
-  --line: #cbd8ce;
-  --brand: #14532d;
+  --bg: #ecf2ee;
+  --alt: #d9e6dc; // zielonkawe sekcje na zmianę z tłem
+  --card: #fbfcfb;
+  --ink: #122019;
+  --mute: #3d4b41;
+  --line: #a9c2b0; // ramki wyraźnie widoczne na tle i na kartach
+  --brand: #127234; // przyciski i akcenty – biały tekst na zielonym: 6,0:1
   --brand-ink: #fff;
-  --heading: #14532d; // nagłówki sekcji (h2) – kontrast 8,4:1
+  --heading: #14532d;
   --danger: #b42318;
-  --soft: #e3efe6;
+  --soft: #d3e6d9;
+  --whatsapp-icon: #128c7e; // ikona WhatsApp na jasnym tle (min. 3:1 dla ikon)
+  --card-shadow: 0 1px 2px rgb(18 32 25 / 0.06), 0 6px 18px -8px rgb(18 32 25 / 0.16);
 }
 
 // Kontrasty na tle --bg (WCAG, min. 4,5:1): ink 17,3 · mute 11,6 · heading 8,1 · brand 8,1
@@ -50,6 +55,8 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
   --heading: #39c36d; // nagłówki sekcji (h2) – stonowana zieleń, wciąż AAA (min. 7:1) na każdym tle
   --danger: #f97066; // jaśniejsza czerwień, czytelna na ciemnym tle
   --soft: #1c2c21;
+  --whatsapp-icon: #25d366;
+  --card-shadow: none;
 }
 
 // Motyw: domyślnie ciemny (niezależnie od ustawień systemu). Jasny włącza
@@ -329,6 +336,7 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 @media (prefers-reduced-motion: reduce) {
   .btn-cta,
   .btn-ghost,
+  .btn-whatsapp,
   .btn-cta i,
   .btn-cta svg,
   .btn-ghost i,
@@ -687,6 +695,49 @@ $drawer-speed: 0.45s;
   from {
     opacity: 0;
   }
+}
+
+// Karty w jasnym motywie dostają delikatny cień, żeby odcinały się od tła
+.bg-card {
+  box-shadow: var(--card-shadow);
+}
+
+// ---------- WhatsApp ----------
+// Przycisk w kolorach WhatsApp (ciemny tekst na zieleni WhatsApp: kontrast 7,7:1 – w obu motywach)
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.6rem;
+  background: #25d366;
+  color: #0b2b17;
+  font-weight: 700;
+  box-shadow: 0 6px 16px -8px rgb(37 211 102 / 0.8);
+  transition: transform 0.25s $ease-out, box-shadow 0.25s ease, filter 0.25s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline-color: #25d366;
+  }
+}
+
+@media (hover: hover) {
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 12px 24px -10px rgb(37 211 102 / 0.9);
+  }
+}
+
+// Link w stopce: zielona ikona WhatsApp przed tekstem
+.footer-whatsapp .icon {
+  color: var(--whatsapp-icon);
+  font-size: 1.05em;
 }
 
 // Komunikat pod formularzem / przyciskiem (klasę .is-error dodaje JS)

@@ -525,7 +525,7 @@ function initThemeToggle() {
 
   const root = document.documentElement;
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const BAR_COLORS = { light: "#f3f6f3", dark: "#0f1511" }; // pasek przeglądarki na telefonie
+  const BAR_COLORS = { light: "#ecf2ee", dark: "#0f1511" }; // pasek przeglądarki na telefonie
 
   const currentTheme = () => (root.dataset.theme === "light" ? "light" : "dark");
 

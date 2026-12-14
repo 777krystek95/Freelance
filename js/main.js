@@ -592,6 +592,19 @@ function initEmailLinks() {
 }
 
 // --------------------------------------------------------------------------
+// WhatsApp: numer nie jest widoczny na stronie ani zapisany w HTML w czytelnej
+// postaci (data-n to cyfry od końca). Link do czatu składamy dopiero tutaj.
+// --------------------------------------------------------------------------
+function initWhatsAppLinks() {
+  const MESSAGE = "Dzień dobry, piszę w sprawie strony internetowej.";
+
+  document.querySelectorAll(".js-whatsapp[data-cc][data-n]").forEach((link) => {
+    const number = link.dataset.cc + [...link.dataset.n].reverse().join("");
+    link.href = `https://wa.me/${number}?text=${encodeURIComponent(MESSAGE)}`;
+  });
+}
+
+// --------------------------------------------------------------------------
 // Start
 // --------------------------------------------------------------------------
 initMobileMenu();
@@ -605,3 +618,4 @@ initScrollTop();
 initThemeToggle();
 initClearSiteData();
 initEmailLinks();
+initWhatsAppLinks();

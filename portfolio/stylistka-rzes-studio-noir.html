@@ -380,6 +380,8 @@ footer .fine{color:var(--faint);font-size:.82rem;max-width:640px;margin:0 auto}
 /* Portfolio: strzałka przy usługach mieści się na ekranie 320 px */
 @media (max-width:380px){.svc-head>*{min-width:0}.svc-head .chev{width:36px}}
 </style>
+<style>/* Portfolio: ikona słuchawki wyśrodkowana obok napisu */.mobile-cta .call{display:flex;align-items:center;justify-content:center;gap:10px}.mobile-cta .call svg{display:block;flex:none}
+/* Portfolio: łamanie wierszy – równe nagłówki, bez samotnych słów w ostatniej linii */h1,h2,h3,h4{text-wrap:balance}p,li,dd,blockquote,figcaption,td{text-wrap:pretty}</style>
 </head>
 <body>
 <!-- Dodane do portfolio: pasek powrotu (w układzie strony, nie zasłania przycisków) -->
@@ -764,7 +766,7 @@ footer .fine{color:var(--faint);font-size:.82rem;max-width:640px;margin:0 auto}
 
 <!-- mobilny pasek CTA + dolna nawigacja -->
 <div class="mobile-cta" id="mobileCta">
-  <a class="call" href="tel:+48000000000">✆ Zadzwoń</a>
+  <a class="call" href="tel:+48000000000"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Zadzwoń</span></a>
   <a class="book" href="#zapisy">Umów wizytę</a>
 </div>
 <nav class="bottom-nav" aria-label="Nawigacja mobilna">

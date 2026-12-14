@@ -161,10 +161,10 @@ function initContactForm() {
 
   // Reguły walidacji w kolejności pól w formularzu
   const RULES = [
-    { field: "name", isValid: (v) => v.length > 0, message: "Podaj swoje imię." },
+    { field: "name", isValid: (v) => v.length >= 2, message: "Podaj swoje imię (co najmniej 2 litery)." },
     { field: "email", isValid: (v) => EMAIL_PATTERN.test(v), message: "Podaj poprawny adres e-mail." },
     { field: "phone", isValid: isValidPhone, message: "Podaj poprawny numer telefonu (np. +48 600 000 000) lub zostaw pole puste." },
-    { field: "message", isValid: (v) => v.length > 0, message: "Napisz kilka słów o projekcie." },
+    { field: "message", isValid: (v) => v.length >= 10, message: "Napisz kilka słów o projekcie (co najmniej 10 znaków)." },
     { field: "privacy", isValid: (v) => v.length > 0, message: "Potwierdź, że zapoznałeś(-aś) się z polityką prywatności." },
   ];
 

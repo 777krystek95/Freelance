@@ -149,8 +149,8 @@ $message = $field('message', 3000);
 $privacy = $field('privacy', 10);
 
 // ---------- Walidacja (te same reguły co w przeglądarce) ----------
-if ($name === '') {
-    respond(false, 'Podaj swoje imię.', 422);
+if (mb_strlen($name, 'UTF-8') < 2) {
+    respond(false, 'Podaj swoje imię (co najmniej 2 litery).', 422);
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(false, 'Podaj poprawny adres e-mail.', 422);
@@ -161,8 +161,8 @@ if ($phone !== '') {
         respond(false, 'Podaj poprawny numer telefonu (np. +48 600 000 000) lub zostaw pole puste.', 422);
     }
 }
-if ($message === '') {
-    respond(false, 'Napisz kilka słów o projekcie.', 422);
+if (mb_strlen($message, 'UTF-8') < 10) {
+    respond(false, 'Napisz kilka słów o projekcie (co najmniej 10 znaków).', 422);
 }
 if ($privacy !== 'tak') {
     respond(false, 'Potwierdź, że zapoznałeś(-aś) się z polityką prywatności.', 422);
@@ -215,7 +215,10 @@ $headerLines = [
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64',
 ];
-$encodedBody = chunk_split(base64_encode(str_replace("\n", "\r\n", $body)), 76, "\r\n");
+
+// Dopisek na końcu maila: którą drogą został wysłany (widzi go tylko właściciel strony).
+// "awaryjnie" oznacza, że logowanie SMTP się nie udało – najczęściej złe hasło w kontakt-config.php.
+$encodeBody = static fn (string $text): string => chunk_split(base64_encode(str_replace("\n", "\r\n", $text)), 76, "\r\n");
 
 $sent = false;
 $smtp = loadSmtpConfig();
@@ -224,11 +227,14 @@ if ($smtp !== null) {
     $sent = smtpSend($smtp, SENDER, RECIPIENT, array_merge(
         ['To: <' . RECIPIENT . '>', 'Subject: ' . $encode($subject)],
         $headerLines
-    ), $encodedBody);
+    ), $encodeBody($body . "\nWysyłka: SMTP Hostingera (podpisana, SPF/DKIM)."));
 }
 if (!$sent) {
     // Zapasowo: funkcja mail() serwera (brak pliku z hasłem SMTP albo błąd SMTP) – częściej trafia do spamu
-    $sent = mail(RECIPIENT, $encode($subject), $encodedBody, implode("\r\n", $headerLines), '-f' . SENDER);
+    $note = $smtp === null
+        ? 'Wysyłka: awaryjnie funkcją mail() – brak pliku kontakt-config.php z hasłem SMTP.'
+        : 'Wysyłka: awaryjnie funkcją mail() – logowanie SMTP nie powiodło się (sprawdź hasło w kontakt-config.php).';
+    $sent = mail(RECIPIENT, $encode($subject), $encodeBody($body . "\n" . $note), implode("\r\n", $headerLines), '-f' . SENDER);
 }
 
 if (!$sent) {

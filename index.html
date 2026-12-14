@@ -358,12 +358,12 @@
 
       <div class="grid gap-4 sm:grid-cols-2">
         <label class="block text-sm font-medium">
-          Imię
-          <input name="name" required autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Jan" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm">
+          Imię <span class="text-mute" aria-hidden="true">*</span>
+          <input name="name" required minlength="2" autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Jan" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm">
         </label>
 
         <label class="block text-sm font-medium">
-          E-mail
+          E-mail <span class="text-mute" aria-hidden="true">*</span>
           <input name="email" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="jan@firma.pl" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm">
         </label>
 
@@ -379,8 +379,8 @@
       </div>
 
       <label class="mt-4 block text-sm font-medium">
-        Wiadomość
-        <textarea name="message" required rows="5" maxlength="3000" placeholder="Napisz krótko o swojej firmie, obecnej stronie (jeśli ją masz) i planowanym terminie startu…" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm"></textarea>
+        Wiadomość <span class="text-mute" aria-hidden="true">*</span>
+        <textarea name="message" required minlength="10" rows="5" maxlength="3000" placeholder="Napisz krótko o swojej firmie, obecnej stronie (jeśli ją masz) i planowanym terminie startu…" class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-sm"></textarea>
       </label>
 
       <label class="form-consent mt-4 text-sm leading-relaxed text-mute">
@@ -478,7 +478,7 @@
   </div>
 </footer>
 
-<script type="module" src="js/main.js?v=326cb81e"></script>
+<script type="module" src="js/main.js?v=95269c67"></script>
 
 </body>
 </html>

@@ -454,12 +454,6 @@ footer .fine{color:var(--faint);font-size:.82rem;max-width:640px;margin:0 auto}
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack">
-    <span>Przedłużanie 1:1 <i class="diamond"></i> 2D–3D <i class="diamond"></i> Volume <i class="diamond"></i> Laminacja rzęs <i class="diamond"></i> Laminacja brwi <i class="diamond"></i> Regulacja <i class="diamond"></i></span>
-  </div>
-</div>
-
 <!-- USŁUGI -->
 <section id="uslugi">
   <div class="wrap">
@@ -801,7 +795,7 @@ footer .fine{color:var(--faint);font-size:.82rem;max-width:640px;margin:0 auto}
 
   /* marquee: duplicate for seamless loop */
   var track=$("#marqueeTrack");
-  track.innerHTML+=track.innerHTML;
+  if(track)track.innerHTML+=track.innerHTML;
 
   /* reveal on scroll */
   if("IntersectionObserver" in window){

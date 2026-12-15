@@ -702,6 +702,15 @@ $drawer-speed: 0.45s;
   box-shadow: var(--card-shadow);
 }
 
+// Cennik: polecany pakiet – delikatna zielona poświata i tło, żeby odcinał się od sąsiednich kart
+.price-card--featured {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--brand) 12%, transparent), transparent 55%);
+
+  &:not(:hover) {
+    box-shadow: 0 22px 50px -24px color-mix(in srgb, var(--brand) 60%, transparent);
+  }
+}
+
 // ---------- WhatsApp ----------
 // Przycisk w kolorach WhatsApp (ciemny tekst na zieleni WhatsApp: kontrast 7,7:1 – w obu motywach)
 .btn-whatsapp {
